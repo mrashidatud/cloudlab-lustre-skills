@@ -1,0 +1,279 @@
+2026-03-05 00:44:20,330 INFO Starting Lustre c6620 orchestration
+2026-03-05 00:44:20,330 INFO orchestrator_dir=/Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620
+2026-03-05 00:44:20,330 INFO log_file=/Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/lustre_setup_logs/lustre_setup_20260305_004420.log
+2026-03-05 00:44:20,330 INFO Role model: serverX = MGS/MDS/OSS, nodeX = clients. Servers=17 Clients=10
+2026-03-05 00:44:20,330 INFO [1/8] Validating SSH access + root switch for 27 machines...
+2026-03-05 00:44:20,330 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:21,889 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server0
+2026-03-05 00:44:21,889 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er088.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:21,889 INFO   - server0: ok
+2026-03-05 00:44:21,890 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:23,274 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server1
+2026-03-05 00:44:23,275 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er128.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:23,275 INFO   - server1: ok
+2026-03-05 00:44:23,276 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:24,772 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server2
+2026-03-05 00:44:24,773 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er096.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:24,773 INFO   - server2: ok
+2026-03-05 00:44:24,774 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:26,213 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server3
+2026-03-05 00:44:26,214 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er101.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:26,214 INFO   - server3: ok
+2026-03-05 00:44:26,215 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:27,548 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server4
+2026-03-05 00:44:27,549 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er010.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:27,549 INFO   - server4: ok
+2026-03-05 00:44:27,549 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:28,963 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server5
+2026-03-05 00:44:28,965 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er089.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:28,965 INFO   - server5: ok
+2026-03-05 00:44:28,965 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:30,405 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server6
+2026-03-05 00:44:30,406 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er049.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:30,406 INFO   - server6: ok
+2026-03-05 00:44:30,406 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:31,755 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server7
+2026-03-05 00:44:31,756 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er103.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:31,756 INFO   - server7: ok
+2026-03-05 00:44:31,757 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:33,162 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server8
+2026-03-05 00:44:33,163 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er100.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:33,163 INFO   - server8: ok
+2026-03-05 00:44:33,163 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:34,604 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server9
+2026-03-05 00:44:34,604 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er102.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:34,604 INFO   - server9: ok
+2026-03-05 00:44:34,605 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:35,939 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server10
+2026-03-05 00:44:35,940 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er131.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:35,940 INFO   - server10: ok
+2026-03-05 00:44:35,941 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:37,347 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server11
+2026-03-05 00:44:37,349 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er032.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:37,349 INFO   - server11: ok
+2026-03-05 00:44:37,349 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:38,797 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server12
+2026-03-05 00:44:38,797 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er036.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:38,797 INFO   - server12: ok
+2026-03-05 00:44:38,797 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:40,128 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server13
+2026-03-05 00:44:40,129 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er009.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:40,129 INFO   - server13: ok
+2026-03-05 00:44:40,129 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:41,546 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server14
+2026-03-05 00:44:41,547 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er115.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:41,547 INFO   - server14: ok
+2026-03-05 00:44:41,547 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:42,876 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server15
+2026-03-05 00:44:42,877 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er013.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:42,877 INFO   - server15: ok
+2026-03-05 00:44:42,878 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:44,319 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server16
+2026-03-05 00:44:44,320 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er044.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:44,320 INFO   - server16: ok
+2026-03-05 00:44:44,321 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:46,681 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node0
+2026-03-05 00:44:46,681 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er111.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:46,681 INFO   - node0: ok
+2026-03-05 00:44:46,682 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:48,968 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node1
+2026-03-05 00:44:48,968 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er024.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:48,977 INFO   - node1: ok
+2026-03-05 00:44:48,977 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:51,161 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node2
+2026-03-05 00:44:51,161 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er045.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:51,162 INFO   - node2: ok
+2026-03-05 00:44:51,162 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:53,512 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node3
+2026-03-05 00:44:53,512 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er112.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:53,513 INFO   - node3: ok
+2026-03-05 00:44:53,513 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:55,804 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node4
+2026-03-05 00:44:55,805 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er090.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:55,805 INFO   - node4: ok
+2026-03-05 00:44:55,805 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:44:58,222 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node5
+2026-03-05 00:44:58,222 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er072.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:44:58,223 INFO   - node5: ok
+2026-03-05 00:44:58,223 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:45:00,513 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node6
+2026-03-05 00:45:00,514 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er086.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:45:00,514 INFO   - node6: ok
+2026-03-05 00:45:00,514 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:45:02,915 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node7
+2026-03-05 00:45:02,915 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er104.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:45:02,915 INFO   - node7: ok
+2026-03-05 00:45:02,915 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:45:05,122 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node8
+2026-03-05 00:45:05,122 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er041.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:45:05,122 INFO   - node8: ok
+2026-03-05 00:45:05,122 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 00:45:07,439 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node9
+2026-03-05 00:45:07,440 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+Warning: Permanently added 'er046.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-03-05 00:45:07,440 INFO   - node9: ok
+2026-03-05 00:45:07,442 INFO [2/8] Discovering per-machine 10.10.1.x interface names...
+2026-03-05 00:45:07,443 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ("ip -o -4 addr show | awk '"'"'"'"'"'"'"'"'$4 ~ /^10\\.10\\.1\\./ {print $2", "$4}'"'"'"'"'"'"'"'"'")'"'"''
+2026-03-05 00:45:07,758 DEBUG STDERR (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ("ip -o -4 addr show | awk '"'"'"'"'"'"'"'"'$4 ~ /^10\\.10\\.1\\./ {print $2", "$4}'"'"'"'"'"'"'"'"'")'"'"''):
+bash: ip -o -4 addr show | awk ' ~ /^10\.10\.1\./ {print ,: No such file or directory

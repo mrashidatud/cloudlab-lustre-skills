@@ -1,0 +1,55 @@
+section,category,item,status,path_or_value,detail
+path,benchmarks,dlio_benchmark,present,/custom-install/benchmarks/dlio_benchmark,dir
+path,benchmarks,filebench,present,/custom-install/benchmarks/filebench,dir
+path,benchmarks,h5bench,present,/custom-install/benchmarks/h5bench,dir
+path,benchmarks,io500,present,/custom-install/benchmarks/io500,dir
+path,hpc-tools,ADIOS2,present,/custom-install/hpc-tools/ADIOS2,dir
+path,hpc-tools,hdf5-1.14.4-3,present,/custom-install/hpc-tools/hdf5-1.14.4-3,dir
+path,hpc-tools,pnetcdf-1.13.0,present,/custom-install/hpc-tools/pnetcdf-1.13.0,dir
+path,hpc-tools,vol-async,present,/custom-install/hpc-tools/vol-async,dir
+path,hpc-tools,mpich-4.3.0,present,/custom-install/hpc-tools/mpich-4.3.0,dir
+path,io-profilers,darshan-3.4.5 source,present,/custom-install/io-profilers/darshan-3.4.5,dir
+path,io-profilers,darshan-3.4.6 source,present,/custom-install/io-profilers/darshan-3.4.6,dir
+path,io-profilers,dxt-explorer,present,/custom-install/io-profilers/dxt-explorer,dir
+path,package-managers,miniconda3,present,/custom-install/package-managers/miniconda3,dir
+path,package-managers,spack,present,/custom-install/package-managers/spack,dir
+path,scheduler,slurm-24.05.3 source,present,/custom-install/scheduler/slurm-24.05.3,dir
+path,scripts,setup scripts root,present,/custom-install/scripts,dir
+path,io-profilers,darshan-runtime current,missing,/mnt/hasanfs/darshan-3.4.7/darshan-runtime/install/lib/libdarshan.so,none
+path,io-profilers,darshan-util current,missing,/mnt/hasanfs/darshan-3.4.7/darshan-util/install/bin/darshan-parser,none
+binary,cli,python3,present,/custom-install/package-managers/miniconda3/envs/ml_test_env/bin/python3,Python 3.10.14
+binary,cli,pip3,present,/custom-install/package-managers/miniconda3/envs/ml_test_env/bin/pip3,pip 24.2 from /custom-install/package-managers/miniconda3/envs/ml_test_env/lib/python3.10/site-packages/pip (python 3.10)
+binary,cli,gcc,present,/opt/rh/gcc-toolset-13/root/usr/bin/gcc,gcc (GCC) 13.2.1 20231205 (Red Hat 13.2.1-6)
+binary,cli,g++,present,/opt/rh/gcc-toolset-13/root/usr/bin/g++,g++ (GCC) 13.2.1 20231205 (Red Hat 13.2.1-6)
+binary,cli,gfortran,present,/opt/rh/gcc-toolset-13/root/usr/bin/gfortran,GNU Fortran (GCC) 13.2.1 20231205 (Red Hat 13.2.1-6)
+binary,cli,cmake,present,/bin/cmake,cmake version 3.26.5
+binary,cli,spack,present,spack,0.23.0.dev0 (6df831ef00bec38d7f5f0cf5d1fb0c53e4573aa0)
+binary,cli,conda,present,/custom-install/package-managers/miniconda3/condabin/conda,conda 24.7.1
+binary,cli,mpicc,present,/custom-install/hpc-tools/mpich-4.3.0/install/bin/mpicc,gcc (GCC) 13.2.1 20231205 (Red Hat 13.2.1-6)
+binary,cli,mpiexec,present,/custom-install/hpc-tools/mpich-4.3.0/install/bin/mpiexec,HYDRA build details:
+binary,cli,h5pcc,present,/custom-install/hpc-tools/hdf5-1.14.4-3/install/bin/h5pcc,gcc (GCC) 13.2.1 20231205 (Red Hat 13.2.1-6)
+binary,cli,h5cc,missing,,
+binary,cli,adios2-config,present,/custom-install/hpc-tools/ADIOS2/install/bin/adios2-config,ADIOS 2.10.0.428
+binary,cli,nf-config,missing,,
+binary,cli,sbatch,missing,,
+binary,cli,srun,missing,,
+env,environment,PATH,set,/custom-install/benchmarks/h5bench/build:/custom-install/hpc-tools/ADIOS2/install/bin:/custom-install/hpc-tools/hdf5-1.14.4-3/install/bin:/custom-install/hpc-tools/pnetcdf-1.13.0/install/bin:/mnt/hasanfs/darshan-3.4.7/darshan-util/install/bin:/mnt/hasanfs/darshan-3.4.7/darshan-runtime/install/bin:/custom-install/hpc-tools/mpich-4.3.0/install/bin:/custom-install/package-managers/spack/bin:/opt/rh/gcc-toolset-13/root/usr/bin:/custom-install/package-managers/miniconda3/envs/ml_test_env/bin:/custom-install/package-managers/miniconda3/condabin:/usr/share/Modules/bin:/usr/local/sbin:/sbin:/bin:/usr/sbin:/usr/bin::/root/bin,
+env,environment,LD_LIBRARY_PATH,set,/custom-install/benchmarks/h5bench/build/lib:/custom-install/hpc-tools/ADIOS2/install/lib:/custom-install/scheduler/slurm-24.05.3/install/lib:/custom-install/hpc-tools/vol-async/install/lib:/custom-install/hpc-tools/hdf5-1.14.4-3/install/lib:/custom-install/hpc-tools/vol-async/argobots/install/lib:/custom-install/hpc-tools/pnetcdf-1.13.0/install/lib:/mnt/hasanfs/darshan-3.4.7/darshan-util/install/lib:/mnt/hasanfs/darshan-3.4.7/darshan-runtime/install/lib:/custom-install/hpc-tools/mpich-4.3.0/install/lib:/opt/rh/gcc-toolset-13/root/usr/lib64:/opt/rh/gcc-toolset-13/root/usr/lib:,
+env,environment,PYTHONPATH,set,/custom-install/hpc-tools/ADIOS2/install/lib/python3.10/site-packages:,
+env,environment,SPACK_ROOT,set,/custom-install/package-managers/spack,
+env,environment,CONDA_PREFIX,set,/custom-install/package-managers/miniconda3/envs/ml_test_env,
+env,environment,HDF5_DIR,set,/custom-install/hpc-tools/hdf5-1.14.4-3/install,
+env,environment,ADIOS2_DIR,set,/custom-install/hpc-tools/ADIOS2/install,
+setup-script,scripts,filebench_setup.sh,present,/custom-install/scripts/benchmark_setup_scripts/filebench_setup.sh,
+setup-script,scripts,install_ior_mdtest.sh,present,/custom-install/scripts/benchmark_setup_scripts/install_ior_mdtest.sh,
+setup-script,scripts,adios2_setup.sh,present,/custom-install/scripts/hpc_tools_setup_scripts/adios2_setup.sh,
+setup-script,scripts,async_vol_setup.sh,present,/custom-install/scripts/hpc_tools_setup_scripts/async_vol_setup.sh,
+setup-script,scripts,hdf5_setup.sh,present,/custom-install/scripts/hpc_tools_setup_scripts/hdf5_setup.sh,
+setup-script,scripts,mpich_setup.sh,present,/custom-install/scripts/hpc_tools_setup_scripts/mpich_setup.sh,
+setup-script,scripts,pnetcdf_setup.sh,present,/custom-install/scripts/hpc_tools_setup_scripts/pnetcdf_setup.sh,
+setup-script,scripts,darshan_runtime_setup.sh,present,/custom-install/scripts/io_profiler_setup_scripts/darshan_runtime_setup.sh,
+setup-script,scripts,darshan_util_setup.sh,present,/custom-install/scripts/io_profiler_setup_scripts/darshan_util_setup.sh,
+setup-script,scripts,install_client.sh,present,/custom-install/scripts/lustre_setup_scripts/install_client.sh,
+setup-script,scripts,setup_client.sh,present,/custom-install/scripts/lustre_setup_scripts/setup_client.sh,
+setup-script,scripts,tmp_yum_repo.sh,present,/custom-install/scripts/lustre_setup_scripts/tmp_yum_repo.sh,
+setup-script,scripts,conda_setup.sh,present,/custom-install/scripts/package_manager_setup_scripts/conda_setup.sh,

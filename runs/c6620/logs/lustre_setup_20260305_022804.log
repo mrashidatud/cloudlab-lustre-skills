@@ -1,0 +1,686 @@
+2026-03-05 02:28:04,677 INFO Starting Lustre CloudLab orchestration
+2026-03-05 02:28:04,677 INFO orchestrator_dir=/Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620
+2026-03-05 02:28:04,677 INFO log_file=/Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/lustre_setup_logs/lustre_setup_20260305_022804.log
+2026-03-05 02:28:04,677 INFO Role model: serverX = MGS/MDS/OSS, nodeX = clients. Servers=17 Clients=10
+2026-03-05 02:28:04,677 INFO [1/8] Validating SSH access + root switch for 27 machines...
+2026-03-05 02:28:04,677 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:05,056 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server0
+2026-03-05 02:28:05,056 INFO   - server0: ok
+2026-03-05 02:28:05,057 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:05,396 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server1
+2026-03-05 02:28:05,396 INFO   - server1: ok
+2026-03-05 02:28:05,396 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:06,312 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server2
+2026-03-05 02:28:06,312 INFO   - server2: ok
+2026-03-05 02:28:06,313 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:06,593 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server3
+2026-03-05 02:28:06,594 INFO   - server3: ok
+2026-03-05 02:28:06,594 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:06,804 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server4
+2026-03-05 02:28:06,805 INFO   - server4: ok
+2026-03-05 02:28:06,805 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:07,011 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server5
+2026-03-05 02:28:07,012 INFO   - server5: ok
+2026-03-05 02:28:07,012 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:07,306 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server6
+2026-03-05 02:28:07,306 INFO   - server6: ok
+2026-03-05 02:28:07,307 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:07,512 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server7
+2026-03-05 02:28:07,512 INFO   - server7: ok
+2026-03-05 02:28:07,513 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:07,759 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server8
+2026-03-05 02:28:07,760 INFO   - server8: ok
+2026-03-05 02:28:07,760 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:07,970 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server9
+2026-03-05 02:28:07,970 INFO   - server9: ok
+2026-03-05 02:28:07,971 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:08,183 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server10
+2026-03-05 02:28:08,184 INFO   - server10: ok
+2026-03-05 02:28:08,184 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:08,394 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server11
+2026-03-05 02:28:08,394 INFO   - server11: ok
+2026-03-05 02:28:08,394 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:08,688 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server12
+2026-03-05 02:28:08,690 INFO   - server12: ok
+2026-03-05 02:28:08,691 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:08,903 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server13
+2026-03-05 02:28:08,904 INFO   - server13: ok
+2026-03-05 02:28:08,904 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:09,120 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server14
+2026-03-05 02:28:09,120 INFO   - server14: ok
+2026-03-05 02:28:09,121 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:09,401 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server15
+2026-03-05 02:28:09,401 INFO   - server15: ok
+2026-03-05 02:28:09,401 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:09,619 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+server16
+2026-03-05 02:28:09,619 INFO   - server16: ok
+2026-03-05 02:28:09,620 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:10,823 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node0
+2026-03-05 02:28:10,823 INFO   - node0: ok
+2026-03-05 02:28:10,823 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:11,912 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node1
+2026-03-05 02:28:11,912 INFO   - node1: ok
+2026-03-05 02:28:11,913 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:13,078 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node2
+2026-03-05 02:28:13,079 INFO   - node2: ok
+2026-03-05 02:28:13,079 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:14,147 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node3
+2026-03-05 02:28:14,148 INFO   - node3: ok
+2026-03-05 02:28:14,148 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:15,233 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node4
+2026-03-05 02:28:15,234 INFO   - node4: ok
+2026-03-05 02:28:15,234 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:16,323 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node5
+2026-03-05 02:28:16,323 INFO   - node5: ok
+2026-03-05 02:28:16,324 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:17,426 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node6
+2026-03-05 02:28:17,426 INFO   - node6: ok
+2026-03-05 02:28:17,426 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:18,648 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node7
+2026-03-05 02:28:18,649 INFO   - node7: ok
+2026-03-05 02:28:18,649 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:19,749 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node8
+2026-03-05 02:28:19,749 INFO   - node8: ok
+2026-03-05 02:28:19,750 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''
+2026-03-05 02:28:20,840 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; id -u; hostname -s'"'"''):
+0
+node9
+2026-03-05 02:28:20,841 INFO   - node9: ok
+2026-03-05 02:28:20,846 INFO [2/8] Discovering per-machine 10.10.1.x interface names...
+2026-03-05 02:28:20,846 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:21,063 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.1/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.88/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940517sec preferred_lft 4294940517sec
+2026-03-05 02:28:21,063 INFO   - server0: ens1f0 (10.10.1.1/24)
+2026-03-05 02:28:21,064 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:21,277 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.2/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.128/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940516sec preferred_lft 4294940516sec
+2026-03-05 02:28:21,277 INFO   - server1: ens1f0 (10.10.1.2/24)
+2026-03-05 02:28:21,277 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:21,486 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.3/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.96/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940515sec preferred_lft 4294940515sec
+2026-03-05 02:28:21,487 INFO   - server2: ens1f0 (10.10.1.3/24)
+2026-03-05 02:28:21,487 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:21,698 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.4/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.101/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940515sec preferred_lft 4294940515sec
+2026-03-05 02:28:21,699 INFO   - server3: ens1f0 (10.10.1.4/24)
+2026-03-05 02:28:21,699 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:21,999 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.5/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.10/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940516sec preferred_lft 4294940516sec
+2026-03-05 02:28:21,999 INFO   - server4: ens1f0 (10.10.1.5/24)
+2026-03-05 02:28:22,000 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:22,211 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.6/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.89/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940514sec preferred_lft 4294940514sec
+2026-03-05 02:28:22,212 INFO   - server5: ens1f0 (10.10.1.6/24)
+2026-03-05 02:28:22,212 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:22,451 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.7/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.49/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940513sec preferred_lft 4294940513sec
+2026-03-05 02:28:22,452 INFO   - server6: ens1f0 (10.10.1.7/24)
+2026-03-05 02:28:22,452 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:22,665 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.8/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.103/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940513sec preferred_lft 4294940513sec
+2026-03-05 02:28:22,665 INFO   - server7: ens1f0 (10.10.1.8/24)
+2026-03-05 02:28:22,666 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:22,962 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.9/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.100/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940514sec preferred_lft 4294940514sec
+2026-03-05 02:28:22,962 INFO   - server8: ens1f0 (10.10.1.9/24)
+2026-03-05 02:28:22,962 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:23,182 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.10/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.102/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940517sec preferred_lft 4294940517sec
+2026-03-05 02:28:23,184 INFO   - server9: ens1f0 (10.10.1.10/24)
+2026-03-05 02:28:23,185 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:23,493 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.11/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.131/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940515sec preferred_lft 4294940515sec
+2026-03-05 02:28:23,493 INFO   - server10: ens1f0 (10.10.1.11/24)
+2026-03-05 02:28:23,493 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:23,702 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.12/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.32/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940511sec preferred_lft 4294940511sec
+2026-03-05 02:28:23,702 INFO   - server11: ens1f0 (10.10.1.12/24)
+2026-03-05 02:28:23,702 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:23,906 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.13/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.36/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940513sec preferred_lft 4294940513sec
+2026-03-05 02:28:23,907 INFO   - server12: ens1f0 (10.10.1.13/24)
+2026-03-05 02:28:23,907 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:24,126 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.14/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.9/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940514sec preferred_lft 4294940514sec
+2026-03-05 02:28:24,126 INFO   - server13: ens1f0 (10.10.1.14/24)
+2026-03-05 02:28:24,127 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:24,419 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.15/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.115/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940513sec preferred_lft 4294940513sec
+2026-03-05 02:28:24,419 INFO   - server14: ens1f0 (10.10.1.15/24)
+2026-03-05 02:28:24,420 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:24,637 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.16/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.13/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940513sec preferred_lft 4294940513sec
+2026-03-05 02:28:24,638 INFO   - server15: ens1f0 (10.10.1.16/24)
+2026-03-05 02:28:24,638 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:24,943 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.17/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.44/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940509sec preferred_lft 4294940509sec
+2026-03-05 02:28:24,945 INFO   - server16: ens1f0 (10.10.1.17/24)
+2026-03-05 02:28:24,945 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:26,020 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.18/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.111/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940824sec preferred_lft 4294940824sec
+2026-03-05 02:28:26,021 INFO   - node0: ens1f0 (10.10.1.18/24)
+2026-03-05 02:28:26,021 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:27,211 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.19/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.24/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940823sec preferred_lft 4294940823sec
+2026-03-05 02:28:27,211 INFO   - node1: ens1f0 (10.10.1.19/24)
+2026-03-05 02:28:27,212 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:28,335 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.20/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.45/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940818sec preferred_lft 4294940818sec
+2026-03-05 02:28:28,335 INFO   - node2: ens1f0 (10.10.1.20/24)
+2026-03-05 02:28:28,336 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:29,419 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.21/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.112/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940817sec preferred_lft 4294940817sec
+2026-03-05 02:28:29,420 INFO   - node3: ens1f0 (10.10.1.21/24)
+2026-03-05 02:28:29,420 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:30,726 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.22/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.90/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940821sec preferred_lft 4294940821sec
+2026-03-05 02:28:30,727 INFO   - node4: ens1f0 (10.10.1.22/24)
+2026-03-05 02:28:30,727 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:31,984 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.23/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.72/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940815sec preferred_lft 4294940815sec
+2026-03-05 02:28:31,985 INFO   - node5: ens1f0 (10.10.1.23/24)
+2026-03-05 02:28:31,985 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:33,078 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.24/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.86/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940813sec preferred_lft 4294940813sec
+2026-03-05 02:28:33,078 INFO   - node6: ens1f0 (10.10.1.24/24)
+2026-03-05 02:28:33,079 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:34,144 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.25/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.104/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940813sec preferred_lft 4294940813sec
+2026-03-05 02:28:34,145 INFO   - node7: ens1f0 (10.10.1.25/24)
+2026-03-05 02:28:34,145 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:35,244 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.26/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.41/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940815sec preferred_lft 4294940815sec
+2026-03-05 02:28:35,244 INFO   - node8: ens1f0 (10.10.1.26/24)
+2026-03-05 02:28:35,245 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''
+2026-03-05 02:28:36,478 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; ip -o -4 addr show'"'"''):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.27/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.46/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294940813sec preferred_lft 4294940813sec
+2026-03-05 02:28:36,479 INFO   - node9: ens1f0 (10.10.1.27/24)
+2026-03-05 02:28:36,482 INFO [3/8] Discovering server disks via lsblk...
+2026-03-05 02:28:36,482 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:36,702 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 02:28:36,702 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:37,000 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:37,001 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:37,213 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:37,213 INFO   - server0: 2 disk(s)
+2026-03-05 02:28:37,213 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:37,429 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 02:28:37,430 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:37,714 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:37,715 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:37,931 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:37,931 INFO   - server1: 2 disk(s)
+2026-03-05 02:28:37,931 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:38,191 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 02:28:38,192 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:38,404 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:38,405 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:38,698 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:38,698 INFO   - server2: 2 disk(s)
+2026-03-05 02:28:38,698 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:38,901 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 02:28:38,902 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:39,230 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:39,231 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:39,452 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:39,452 INFO   - server3: 2 disk(s)
+2026-03-05 02:28:39,453 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:39,752 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 02:28:39,753 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:39,965 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:39,966 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:40,269 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:40,269 INFO   - server4: 2 disk(s)
+2026-03-05 02:28:40,270 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:40,483 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 02:28:40,484 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:40,788 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:40,788 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:41,004 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:41,005 INFO   - server5: 2 disk(s)
+2026-03-05 02:28:41,005 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:41,314 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme1n1 745.2G disk
+nvme0n1 745.2G disk
+2026-03-05 02:28:41,315 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:41,532 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:41,532 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:41,835 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:41,836 INFO   - server6: 2 disk(s)
+2026-03-05 02:28:41,836 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:42,050 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 02:28:42,050 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:42,265 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:42,266 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:42,483 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:42,483 INFO   - server7: 2 disk(s)
+2026-03-05 02:28:42,483 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:42,766 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme1n1 745.2G disk
+nvme0n1 745.2G disk
+2026-03-05 02:28:42,767 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:42,987 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:42,987 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:43,289 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:43,290 INFO   - server8: 2 disk(s)
+2026-03-05 02:28:43,290 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:43,508 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme1n1 745.2G disk
+nvme0n1 745.2G disk
+2026-03-05 02:28:43,509 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:43,817 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:43,818 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:44,030 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:44,031 INFO   - server9: 2 disk(s)
+2026-03-05 02:28:44,031 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:44,343 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 02:28:44,343 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:44,563 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:44,564 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:44,864 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:44,865 INFO   - server10: 2 disk(s)
+2026-03-05 02:28:44,865 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:45,086 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme1n1 745.2G disk
+nvme0n1 745.2G disk
+2026-03-05 02:28:45,087 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:45,389 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:45,389 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:45,613 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:45,614 INFO   - server11: 2 disk(s)
+2026-03-05 02:28:45,614 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:45,914 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 02:28:45,915 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:46,137 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:46,138 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:46,444 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:46,445 INFO   - server12: 2 disk(s)
+2026-03-05 02:28:46,445 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:46,661 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 02:28:46,662 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:46,961 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:46,962 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:47,178 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:47,179 INFO   - server13: 2 disk(s)
+2026-03-05 02:28:47,179 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:47,485 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme1n1 745.2G disk
+nvme0n1 745.2G disk
+2026-03-05 02:28:47,486 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:47,700 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:47,701 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:48,011 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:48,011 INFO   - server14: 2 disk(s)
+2026-03-05 02:28:48,011 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:48,232 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 02:28:48,233 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:48,534 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:48,535 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:48,746 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:48,746 INFO   - server15: 2 disk(s)
+2026-03-05 02:28:48,747 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''
+2026-03-05 02:28:48,962 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -dn -o NAME,SIZE,TYPE'"'"''):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 02:28:48,962 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''
+2026-03-05 02:28:49,257 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme0n1'"'"''):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p3 part
+nvme0n1p4 part
+2026-03-05 02:28:49,258 DEBUG RUN local: ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''
+2026-03-05 02:28:49,471 DEBUG STDOUT (ssh -o ConnectTimeout=20 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; lsblk -nr -o NAME,TYPE /dev/nvme1n1'"'"''):
+nvme1n1 disk
+2026-03-05 02:28:49,472 INFO   - server16: 2 disk(s)
+2026-03-05 02:28:49,475 INFO Disk inventory saved to: /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/disk_inventory.csv
+2026-03-05 02:28:49,476 INFO Disk inventory is available at /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/disk_inventory.csv. Use it to tune partition_targets_json if needed.
+2026-03-05 02:28:49,479 INFO Resolved partition plan saved to: /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/partition_plan_resolved.csv
+2026-03-05 02:28:49,479 INFO [4/8] Applying partition plan (destructive step)...
+2026-03-05 02:28:49,479 INFO   - server0 /dev/nvme0n1 -> 1 logical partition(s)
+2026-03-05 02:28:49,479 DEBUG RUN local: ssh -o ConnectTimeout=180 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; DISK=/dev/nvme0n1
+LOGICAL_COUNT=1
+
+TABLE_TYPE=$(parted -m -s "$DISK" print | awk -F: '"'"'"'"'"'"'"'"'NR==2 {print $6}'"'"'"'"'"'"'"'"')
+if [[ "$TABLE_TYPE" != "msdos" ]]; then
+  echo "ERROR: $DISK has partition table '"'"'"'"'"'"'"'"'$TABLE_TYPE'"'"'"'"'"'"'"'"'. This workflow supports msdos for extended/logical partitioning." >&2
+  exit 1
+fi
+
+LAST_NUM=$(parted -m -s "$DISK" unit MiB print | awk -F: '"'"'"'"'"'"'"'"'NR>2 && $1 ~ /^[0-9]+$/ {num=$1} END {print num}'"'"'"'"'"'"'"'"')
+START_MIB=1
+if [[ -n "$LAST_NUM" ]]; then
+  START_MIB=$(parted -m -s "$DISK" unit MiB print | awk -F: -v n="$LAST_NUM" '"'"'"'"'"'"'"'"'$1==n {gsub("MiB","",$2); print int($2)}'"'"'"'"'"'"'"'"')
+  parted -s "$DISK" rm "$LAST_NUM"
+fi
+
+EXT_NUM=$(parted -m -s "$DISK" unit MiB print | awk -F: '"'"'"'"'"'"'"'"'$5=="extended" {print $1}'"'"'"'"'"'"'"'"' | tail -n1)
+if [[ -z "$EXT_NUM" ]]; then
+  parted -s "$DISK" mkpart extended "${START_MIB}MiB" 100%
+  EXT_NUM=$(parted -m -s "$DISK" unit MiB print | awk -F: '"'"'"'"'"'"'"'"'$5=="extended" {print $1}'"'"'"'"'"'"'"'"' | tail -n1)
+fi
+
+mapfile -t LOGICALS < <(parted -m -s "$DISK" unit MiB print | awk -F: '"'"'"'"'"'"'"'"'$5=="logical" {print $1}'"'"'"'"'"'"'"'"' | sort -nr)
+for PART_NUM in "${LOGICALS[@]}"; do
+  parted -s "$DISK" rm "$PART_NUM"
+done
+
+read -r EXT_START EXT_END < <(parted -m -s "$DISK" unit MiB print | awk -F: -v n="$EXT_NUM" '"'"'"'"'"'"'"'"'$1==n {gsub("MiB","",$2); gsub("MiB","",$3); print int($2), int($3)}'"'"'"'"'"'"'"'"')
+LOGICAL_START=$START_MIB
+if (( LOGICAL_START <= EXT_START )); then
+  LOGICAL_START=$((EXT_START + 1))
+fi
+LOGICAL_END_LIMIT=$((EXT_END - 1))
+
+USABLE=$((LOGICAL_END_LIMIT - LOGICAL_START + 1))
+if (( USABLE < LOGICAL_COUNT )); then
+  echo "ERROR: not enough space in $DISK for $LOGICAL_COUNT logical partitions." >&2
+  exit 1
+fi
+
+CHUNK=$((USABLE / LOGICAL_COUNT))
+if (( CHUNK < 8 )); then
+  echo "ERROR: per-partition chunk too small (${CHUNK} MiB)." >&2
+  exit 1
+fi
+
+CUR=$LOGICAL_START
+for ((IDX=1; IDX<=LOGICAL_COUNT; IDX++)); do
+  if (( IDX == LOGICAL_COUNT )); then
+    END=$LOGICAL_END_LIMIT
+  else
+    END=$((CUR + CHUNK - 1))
+  fi
+  parted -s "$DISK" mkpart logical "${CUR}MiB" "${END}MiB"
+  CUR=$((END + 1))
+done
+
+partprobe "$DISK" || true
+udevadm settle || true
+lsblk -nr -o NAME,TYPE,SIZE "$DISK"'"'"''
+2026-03-05 02:28:49,778 DEBUG STDERR (ssh -o ConnectTimeout=180 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us -n 'sudo -i bash -lc '"'"'set -euo pipefail; DISK=/dev/nvme0n1
+LOGICAL_COUNT=1
+
+TABLE_TYPE=$(parted -m -s "$DISK" print | awk -F: '"'"'"'"'"'"'"'"'NR==2 {print $6}'"'"'"'"'"'"'"'"')
+if [[ "$TABLE_TYPE" != "msdos" ]]; then
+  echo "ERROR: $DISK has partition table '"'"'"'"'"'"'"'"'$TABLE_TYPE'"'"'"'"'"'"'"'"'. This workflow supports msdos for extended/logical partitioning." >&2
+  exit 1
+fi
+
+LAST_NUM=$(parted -m -s "$DISK" unit MiB print | awk -F: '"'"'"'"'"'"'"'"'NR>2 && $1 ~ /^[0-9]+$/ {num=$1} END {print num}'"'"'"'"'"'"'"'"')
+START_MIB=1
+if [[ -n "$LAST_NUM" ]]; then
+  START_MIB=$(parted -m -s "$DISK" unit MiB print | awk -F: -v n="$LAST_NUM" '"'"'"'"'"'"'"'"'$1==n {gsub("MiB","",$2); print int($2)}'"'"'"'"'"'"'"'"')
+  parted -s "$DISK" rm "$LAST_NUM"
+fi
+
+EXT_NUM=$(parted -m -s "$DISK" unit MiB print | awk -F: '"'"'"'"'"'"'"'"'$5=="extended" {print $1}'"'"'"'"'"'"'"'"' | tail -n1)
+if [[ -z "$EXT_NUM" ]]; then
+  parted -s "$DISK" mkpart extended "${START_MIB}MiB" 100%
+  EXT_NUM=$(parted -m -s "$DISK" unit MiB print | awk -F: '"'"'"'"'"'"'"'"'$5=="extended" {print $1}'"'"'"'"'"'"'"'"' | tail -n1)
+fi
+
+mapfile -t LOGICALS < <(parted -m -s "$DISK" unit MiB print | awk -F: '"'"'"'"'"'"'"'"'$5=="logical" {print $1}'"'"'"'"'"'"'"'"' | sort -nr)
+for PART_NUM in "${LOGICALS[@]}"; do
+  parted -s "$DISK" rm "$PART_NUM"
+done
+
+read -r EXT_START EXT_END < <(parted -m -s "$DISK" unit MiB print | awk -F: -v n="$EXT_NUM" '"'"'"'"'"'"'"'"'$1==n {gsub("MiB","",$2); gsub("MiB","",$3); print int($2), int($3)}'"'"'"'"'"'"'"'"')
+LOGICAL_START=$START_MIB
+if (( LOGICAL_START <= EXT_START )); then
+  LOGICAL_START=$((EXT_START + 1))
+fi
+LOGICAL_END_LIMIT=$((EXT_END - 1))
+
+USABLE=$((LOGICAL_END_LIMIT - LOGICAL_START + 1))
+if (( USABLE < LOGICAL_COUNT )); then
+  echo "ERROR: not enough space in $DISK for $LOGICAL_COUNT logical partitions." >&2
+  exit 1
+fi
+
+CHUNK=$((USABLE / LOGICAL_COUNT))
+if (( CHUNK < 8 )); then
+  echo "ERROR: per-partition chunk too small (${CHUNK} MiB)." >&2
+  exit 1
+fi
+
+CUR=$LOGICAL_START
+for ((IDX=1; IDX<=LOGICAL_COUNT; IDX++)); do
+  if (( IDX == LOGICAL_COUNT )); then
+    END=$LOGICAL_END_LIMIT
+  else
+    END=$((CUR + CHUNK - 1))
+  fi
+  parted -s "$DISK" mkpart logical "${CUR}MiB" "${END}MiB"
+  CUR=$((END + 1))
+done
+
+partprobe "$DISK" || true
+udevadm settle || true
+lsblk -nr -o NAME,TYPE,SIZE "$DISK"'"'"''):
+bash: -c: line 0: syntax error near unexpected token `then'
+bash: -c: line 0: `set -euo pipefail; DISK=/dev/nvme0n1LOGICAL_COUNT=1TABLE_TYPE=$(parted -m -s "" print | awk -F: 'NR==2 {print }')if [[ "" != "msdos" ]]; then  echo "ERROR:  has partition table ''. This workflow supports msdos for extended/logical partitioning." >&2  exit 1fiLAST_NUM=$(parted -m -s "" unit MiB print | awk -F: 'NR>2 &&  ~ /^[0-9]+$/ {num=} END {print num}')START_MIB=1if [[ -n "" ]]; then  START_MIB=$(parted -m -s "" unit MiB print | awk -F: -v n="" '==n {gsub("MiB","",); print int()}')  parted -s "" rm ""fiEXT_NUM=$(parted -m -s "" unit MiB print | awk -F: '=="extended" {print }' | tail -n1)if [[ -z "" ]]; then  parted -s "" mkpart extended "${START_MIB}MiB" 100%  EXT_NUM=$(parted -m -s "" unit MiB print | awk -F: '=="extended" {print }' | tail -n1)fimapfile -t LOGICALS < <(parted -m -s "" unit MiB print | awk -F: '=="logical" {print }' | sort -nr)for PART_NUM in "${LOGICALS[@]}"; do  parted -s "" rm ""doneread -r EXT_START EXT_END < <(parted -m -s "" unit MiB print | awk -F: -v n="" '==n {gsub("MiB","",); gsub("MiB","",); print int(), int()}')LOGICAL_START= (( LOGICAL_START <= EXT_START )); then  LOGICAL_START=$((EXT_START + 1))fiLOGICAL_END_LIMIT=$((EXT_END - 1))USABLE=$((LOGICAL_END_LIMIT - LOGICAL_START + 1))if (( USABLE < LOGICAL_COUNT )); then  echo "ERROR: not enough space in  for  logical partitions." >&2  exit 1fiCHUNK=$((USABLE / LOGICAL_COUNT))if (( CHUNK < 8 )); then  echo "ERROR: per-partition chunk too small (${CHUNK} MiB)." >&2  exit 1fiCUR= ((IDX=1; IDX<=LOGICAL_COUNT; IDX++)); do  if (( IDX == LOGICAL_COUNT )); then    END=  else    END=$((CUR + CHUNK - 1))  fi  parted -s "" mkpart logical "${CUR}MiB" "${END}MiB"  CUR=$((END + 1))donepartprobe "" || trueudevadm settle || truelsblk -nr -o NAME,TYPE,SIZE ""'

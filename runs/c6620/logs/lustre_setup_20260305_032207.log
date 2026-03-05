@@ -1,0 +1,1921 @@
+2026-03-05 03:22:07,578 INFO Starting Lustre CloudLab orchestration
+2026-03-05 03:22:07,578 INFO orchestrator_dir=/Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620
+2026-03-05 03:22:07,578 INFO log_file=/Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/lustre_setup_logs/lustre_setup_20260305_032207.log
+2026-03-05 03:22:07,578 INFO Role model: serverX = MGS/MDS/OSS, nodeX = clients. Servers=17 Clients=10
+2026-03-05 03:22:07,578 INFO [1/8] Validating SSH access + root switch for 27 machines...
+2026-03-05 03:22:07,578 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:07,922 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+0
+server0
+2026-03-05 03:22:07,923 INFO   - server0: ok
+2026-03-05 03:22:07,923 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:08,188 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+0
+server1
+2026-03-05 03:22:08,188 INFO   - server1: ok
+2026-03-05 03:22:08,188 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:08,534 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+0
+server2
+2026-03-05 03:22:08,534 INFO   - server2: ok
+2026-03-05 03:22:08,534 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:08,807 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+0
+server3
+2026-03-05 03:22:08,807 INFO   - server3: ok
+2026-03-05 03:22:08,807 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:09,079 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+0
+server4
+2026-03-05 03:22:09,080 INFO   - server4: ok
+2026-03-05 03:22:09,080 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:09,413 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+0
+server5
+2026-03-05 03:22:09,414 INFO   - server5: ok
+2026-03-05 03:22:09,414 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:09,659 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+0
+server6
+2026-03-05 03:22:09,659 INFO   - server6: ok
+2026-03-05 03:22:09,660 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:09,944 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+0
+server7
+2026-03-05 03:22:09,945 INFO   - server7: ok
+2026-03-05 03:22:09,945 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:10,206 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+0
+server8
+2026-03-05 03:22:10,206 INFO   - server8: ok
+2026-03-05 03:22:10,207 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:10,539 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+0
+server9
+2026-03-05 03:22:10,539 INFO   - server9: ok
+2026-03-05 03:22:10,540 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:10,788 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+0
+server10
+2026-03-05 03:22:10,788 INFO   - server10: ok
+2026-03-05 03:22:10,788 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:11,064 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+0
+server11
+2026-03-05 03:22:11,065 INFO   - server11: ok
+2026-03-05 03:22:11,065 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:11,320 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+0
+server12
+2026-03-05 03:22:11,321 INFO   - server12: ok
+2026-03-05 03:22:11,321 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:11,663 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+0
+server13
+2026-03-05 03:22:11,664 INFO   - server13: ok
+2026-03-05 03:22:11,664 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:11,954 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+0
+server14
+2026-03-05 03:22:11,955 INFO   - server14: ok
+2026-03-05 03:22:11,955 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:12,206 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+0
+server15
+2026-03-05 03:22:12,207 INFO   - server15: ok
+2026-03-05 03:22:12,207 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:12,561 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+0
+server16
+2026-03-05 03:22:12,561 INFO   - server16: ok
+2026-03-05 03:22:12,562 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:13,268 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us sudo -i bash -s):
+0
+node0
+2026-03-05 03:22:13,269 INFO   - node0: ok
+2026-03-05 03:22:13,269 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:13,920 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us sudo -i bash -s):
+0
+node1
+2026-03-05 03:22:13,921 INFO   - node1: ok
+2026-03-05 03:22:13,921 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:14,649 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us sudo -i bash -s):
+0
+node2
+2026-03-05 03:22:14,649 INFO   - node2: ok
+2026-03-05 03:22:14,649 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:15,299 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us sudo -i bash -s):
+0
+node3
+2026-03-05 03:22:15,300 INFO   - node3: ok
+2026-03-05 03:22:15,300 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:15,973 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us sudo -i bash -s):
+0
+node4
+2026-03-05 03:22:15,974 INFO   - node4: ok
+2026-03-05 03:22:15,974 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:16,705 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us sudo -i bash -s):
+0
+node5
+2026-03-05 03:22:16,705 INFO   - node5: ok
+2026-03-05 03:22:16,706 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:17,376 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us sudo -i bash -s):
+0
+node6
+2026-03-05 03:22:17,376 INFO   - node6: ok
+2026-03-05 03:22:17,376 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:18,128 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us sudo -i bash -s):
+0
+node7
+2026-03-05 03:22:18,128 INFO   - node7: ok
+2026-03-05 03:22:18,129 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:18,810 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us sudo -i bash -s):
+0
+node8
+2026-03-05 03:22:18,810 INFO   - node8: ok
+2026-03-05 03:22:18,810 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:19,460 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us sudo -i bash -s):
+0
+node9
+2026-03-05 03:22:19,461 INFO   - node9: ok
+2026-03-05 03:22:19,463 INFO [2/8] Discovering per-machine 10.10.1.x interface names...
+2026-03-05 03:22:19,463 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:19,819 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.1/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.88/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964787sec preferred_lft 4294964787sec
+2026-03-05 03:22:19,820 INFO   - server0: ens1f0 (10.10.1.1/24)
+2026-03-05 03:22:19,820 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:20,079 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.2/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.128/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964785sec preferred_lft 4294964785sec
+2026-03-05 03:22:20,080 INFO   - server1: ens1f0 (10.10.1.2/24)
+2026-03-05 03:22:20,080 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:20,423 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.3/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.96/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964788sec preferred_lft 4294964788sec
+2026-03-05 03:22:20,423 INFO   - server2: ens1f0 (10.10.1.3/24)
+2026-03-05 03:22:20,424 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:20,679 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.4/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.101/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964789sec preferred_lft 4294964789sec
+2026-03-05 03:22:20,682 INFO   - server3: ens1f0 (10.10.1.4/24)
+2026-03-05 03:22:20,682 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:20,947 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.5/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.10/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964788sec preferred_lft 4294964788sec
+2026-03-05 03:22:20,947 INFO   - server4: ens1f0 (10.10.1.5/24)
+2026-03-05 03:22:20,948 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:21,203 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.6/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.89/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964788sec preferred_lft 4294964788sec
+2026-03-05 03:22:21,204 INFO   - server5: ens1f0 (10.10.1.6/24)
+2026-03-05 03:22:21,204 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:21,554 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.7/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.49/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964788sec preferred_lft 4294964788sec
+2026-03-05 03:22:21,555 INFO   - server6: ens1f0 (10.10.1.7/24)
+2026-03-05 03:22:21,555 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:21,821 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.8/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.103/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964788sec preferred_lft 4294964788sec
+2026-03-05 03:22:21,822 INFO   - server7: ens1f0 (10.10.1.8/24)
+2026-03-05 03:22:21,823 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:22,159 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.9/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.100/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964787sec preferred_lft 4294964787sec
+2026-03-05 03:22:22,160 INFO   - server8: ens1f0 (10.10.1.9/24)
+2026-03-05 03:22:22,161 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:22,440 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.10/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.102/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964792sec preferred_lft 4294964792sec
+2026-03-05 03:22:22,441 INFO   - server9: ens1f0 (10.10.1.10/24)
+2026-03-05 03:22:22,441 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:22,709 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.11/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.131/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964784sec preferred_lft 4294964784sec
+2026-03-05 03:22:22,710 INFO   - server10: ens1f0 (10.10.1.11/24)
+2026-03-05 03:22:22,710 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:23,044 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.12/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.32/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964782sec preferred_lft 4294964782sec
+2026-03-05 03:22:23,045 INFO   - server11: ens1f0 (10.10.1.12/24)
+2026-03-05 03:22:23,045 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:23,299 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.13/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.36/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964785sec preferred_lft 4294964785sec
+2026-03-05 03:22:23,299 INFO   - server12: ens1f0 (10.10.1.13/24)
+2026-03-05 03:22:23,300 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:23,643 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.14/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.9/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964785sec preferred_lft 4294964785sec
+2026-03-05 03:22:23,643 INFO   - server13: ens1f0 (10.10.1.14/24)
+2026-03-05 03:22:23,644 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:23,898 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.15/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.115/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964787sec preferred_lft 4294964787sec
+2026-03-05 03:22:23,899 INFO   - server14: ens1f0 (10.10.1.15/24)
+2026-03-05 03:22:23,899 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:24,176 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.16/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.13/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964784sec preferred_lft 4294964784sec
+2026-03-05 03:22:24,177 INFO   - server15: ens1f0 (10.10.1.16/24)
+2026-03-05 03:22:24,177 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:24,433 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.17/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.44/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294964782sec preferred_lft 4294964782sec
+2026-03-05 03:22:24,433 INFO   - server16: ens1f0 (10.10.1.17/24)
+2026-03-05 03:22:24,433 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:25,178 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.18/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.111/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294937584sec preferred_lft 4294937584sec
+2026-03-05 03:22:25,179 INFO   - node0: ens1f0 (10.10.1.18/24)
+2026-03-05 03:22:25,180 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:25,835 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.19/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.24/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294937585sec preferred_lft 4294937585sec
+2026-03-05 03:22:25,836 INFO   - node1: ens1f0 (10.10.1.19/24)
+2026-03-05 03:22:25,836 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:26,513 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.20/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.45/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294937580sec preferred_lft 4294937580sec
+2026-03-05 03:22:26,514 INFO   - node2: ens1f0 (10.10.1.20/24)
+2026-03-05 03:22:26,514 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:27,241 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.21/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.112/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294937579sec preferred_lft 4294937579sec
+2026-03-05 03:22:27,242 INFO   - node3: ens1f0 (10.10.1.21/24)
+2026-03-05 03:22:27,242 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:27,960 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.22/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.90/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294937584sec preferred_lft 4294937584sec
+2026-03-05 03:22:27,961 INFO   - node4: ens1f0 (10.10.1.22/24)
+2026-03-05 03:22:27,961 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:28,733 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.23/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.72/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294937579sec preferred_lft 4294937579sec
+2026-03-05 03:22:28,735 INFO   - node5: ens1f0 (10.10.1.23/24)
+2026-03-05 03:22:28,735 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:29,493 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.24/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.86/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294937577sec preferred_lft 4294937577sec
+2026-03-05 03:22:29,493 INFO   - node6: ens1f0 (10.10.1.24/24)
+2026-03-05 03:22:29,493 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:30,214 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.25/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.104/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294937577sec preferred_lft 4294937577sec
+2026-03-05 03:22:30,214 INFO   - node7: ens1f0 (10.10.1.25/24)
+2026-03-05 03:22:30,215 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:30,941 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.26/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.41/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294937579sec preferred_lft 4294937579sec
+2026-03-05 03:22:30,942 INFO   - node8: ens1f0 (10.10.1.26/24)
+2026-03-05 03:22:30,942 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:31,647 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.27/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.46/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294937577sec preferred_lft 4294937577sec
+2026-03-05 03:22:31,647 INFO   - node9: ens1f0 (10.10.1.27/24)
+2026-03-05 03:22:31,650 INFO [3/8] Discovering server disks via lsblk...
+2026-03-05 03:22:31,650 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:31,965 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:31,968 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:32,222 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:32,223 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:32,567 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:32,567 INFO   - server0: 2 disk(s)
+2026-03-05 03:22:32,568 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:32,820 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:32,827 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:33,159 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:33,160 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:33,451 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:33,452 INFO   - server1: 2 disk(s)
+2026-03-05 03:22:33,452 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:33,710 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:33,711 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:34,053 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:34,054 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:34,310 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:34,310 INFO   - server2: 2 disk(s)
+2026-03-05 03:22:34,310 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:34,654 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:34,654 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:34,910 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:34,910 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:35,176 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:35,177 INFO   - server3: 2 disk(s)
+2026-03-05 03:22:35,178 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:35,460 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:35,462 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:35,789 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:35,790 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:36,072 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:36,073 INFO   - server4: 2 disk(s)
+2026-03-05 03:22:36,073 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:36,332 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:36,332 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:36,674 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:36,675 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:36,930 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:36,930 INFO   - server5: 2 disk(s)
+2026-03-05 03:22:36,930 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:37,205 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:37,205 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:37,462 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:37,464 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:37,804 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:37,805 INFO   - server6: 2 disk(s)
+2026-03-05 03:22:37,806 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:38,062 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:38,062 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:38,327 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:38,328 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:38,574 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:38,574 INFO   - server7: 2 disk(s)
+2026-03-05 03:22:38,575 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:38,851 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:38,852 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:39,106 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:39,107 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:39,450 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:39,451 INFO   - server8: 2 disk(s)
+2026-03-05 03:22:39,451 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:39,740 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 745.2G disk
+nvme0n1 745.2G disk
+2026-03-05 03:22:39,740 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:40,006 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:40,007 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:40,349 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:40,350 INFO   - server9: 2 disk(s)
+2026-03-05 03:22:40,350 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:40,608 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:40,608 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:40,953 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:40,954 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:41,210 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:41,210 INFO   - server10: 2 disk(s)
+2026-03-05 03:22:41,211 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:41,546 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:41,546 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:41,841 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:41,843 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:42,097 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:42,097 INFO   - server11: 2 disk(s)
+2026-03-05 03:22:42,098 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:42,448 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:42,449 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:42,707 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:42,708 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:43,052 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:43,053 INFO   - server12: 2 disk(s)
+2026-03-05 03:22:43,053 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:43,307 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 745.2G disk
+nvme0n1 745.2G disk
+2026-03-05 03:22:43,307 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:43,651 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:43,652 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:43,934 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:43,935 INFO   - server13: 2 disk(s)
+2026-03-05 03:22:43,935 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:44,192 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 745.2G disk
+nvme0n1 745.2G disk
+2026-03-05 03:22:44,193 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:44,536 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:44,537 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:44,794 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:44,794 INFO   - server14: 2 disk(s)
+2026-03-05 03:22:44,795 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:45,150 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:45,151 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:45,407 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:45,408 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:45,748 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:45,749 INFO   - server15: 2 disk(s)
+2026-03-05 03:22:45,749 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:46,037 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:22:46,037 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:46,298 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:22:46,298 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:46,642 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:22:46,643 INFO   - server16: 2 disk(s)
+2026-03-05 03:22:46,645 INFO Disk inventory saved to: /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/disk_inventory.csv
+2026-03-05 03:22:46,645 INFO Disk inventory is available at /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/disk_inventory.csv. Use it to tune partition_targets_json if needed.
+2026-03-05 03:22:46,647 INFO Resolved partition plan saved to: /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/partition_plan_resolved.csv
+2026-03-05 03:22:46,647 INFO Partitioning step skipped (run_partitioning=no)
+2026-03-05 03:22:46,647 INFO [5/8] Validating partition availability after optional reboot...
+2026-03-05 03:22:46,647 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:46,908 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:46,909 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:47,247 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:47,248 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:47,506 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:47,507 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:47,840 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:47,840 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:48,131 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:48,132 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:48,387 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:48,388 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:48,734 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:48,735 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:48,992 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:48,992 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:49,343 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:49,344 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:49,599 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:49,599 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:49,943 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:49,944 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:50,228 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:50,229 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:50,483 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:50,484 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:50,828 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:50,829 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:51,087 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:51,088 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:51,441 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:51,442 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:51,697 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:51,698 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:52,125 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:52,126 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:52,618 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:52,619 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:52,960 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:52,960 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:53,504 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:53,505 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:53,969 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:53,970 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:55,142 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:55,142 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:55,877 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:55,878 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:56,900 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:56,901 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:57,237 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:57,238 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:57,686 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:57,687 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:58,628 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:58,630 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:59,027 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:59,028 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:59,300 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:59,301 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:59,566 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:22:59,567 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:22:59,919 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:22:59,920 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:00,189 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part
+2026-03-05 03:23:00,191 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:00,450 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part
+2026-03-05 03:23:00,453 INFO Partition validation report: /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/partition_validation.csv
+2026-03-05 03:23:00,454 INFO Filesystem=hasanfs MGT server=server0 MGS NID=10.10.1.1@tcp
+2026-03-05 03:23:00,455 INFO Mount plan saved to: /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/lustre_mount_plan.csv
+2026-03-05 03:23:00,456 INFO Mount lifecycle mode: format_and_mount
+2026-03-05 03:23:00,456 INFO [7/8] Executing Lustre mount plan...
+2026-03-05 03:23:00,456 INFO   - format_targets=yes
+2026-03-05 03:23:00,456 INFO   - lnet config on server0 -> ens1f0
+2026-03-05 03:23:00,456 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:00,798 INFO   - lnet config on server1 -> ens1f0
+2026-03-05 03:23:00,799 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:01,051 INFO   - lnet config on server2 -> ens1f0
+2026-03-05 03:23:01,051 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:01,397 INFO   - lnet config on server3 -> ens1f0
+2026-03-05 03:23:01,398 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:01,651 INFO   - lnet config on server4 -> ens1f0
+2026-03-05 03:23:01,651 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:01,918 INFO   - lnet config on server5 -> ens1f0
+2026-03-05 03:23:01,919 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:02,174 INFO   - lnet config on server6 -> ens1f0
+2026-03-05 03:23:02,175 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:02,449 INFO   - lnet config on server7 -> ens1f0
+2026-03-05 03:23:02,450 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:02,706 INFO   - lnet config on server8 -> ens1f0
+2026-03-05 03:23:02,707 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:03,052 INFO   - lnet config on server9 -> ens1f0
+2026-03-05 03:23:03,052 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:03,335 INFO   - lnet config on server10 -> ens1f0
+2026-03-05 03:23:03,336 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:03,602 INFO   - lnet config on server11 -> ens1f0
+2026-03-05 03:23:03,602 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:03,948 INFO   - lnet config on server12 -> ens1f0
+2026-03-05 03:23:03,949 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:04,208 INFO   - lnet config on server13 -> ens1f0
+2026-03-05 03:23:04,208 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:04,548 INFO   - lnet config on server14 -> ens1f0
+2026-03-05 03:23:04,549 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:04,801 INFO   - lnet config on server15 -> ens1f0
+2026-03-05 03:23:04,801 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:05,070 INFO   - lnet config on server16 -> ens1f0
+2026-03-05 03:23:05,071 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:05,329 INFO   - lnet config on node0 -> ens1f0
+2026-03-05 03:23:05,331 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:06,082 INFO   - lnet config on node1 -> ens1f0
+2026-03-05 03:23:06,083 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:06,750 INFO   - lnet config on node2 -> ens1f0
+2026-03-05 03:23:06,753 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:07,530 INFO   - lnet config on node3 -> ens1f0
+2026-03-05 03:23:07,531 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:08,183 INFO   - lnet config on node4 -> ens1f0
+2026-03-05 03:23:08,184 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:08,831 INFO   - lnet config on node5 -> ens1f0
+2026-03-05 03:23:08,832 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:09,497 INFO   - lnet config on node6 -> ens1f0
+2026-03-05 03:23:09,498 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:10,189 INFO   - lnet config on node7 -> ens1f0
+2026-03-05 03:23:10,190 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:10,865 INFO   - lnet config on node8 -> ens1f0
+2026-03-05 03:23:10,866 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:11,539 INFO   - lnet config on node9 -> ens1f0
+2026-03-05 03:23:11,540 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:12,284 INFO   - mkfs MGS/MGT index=0 device=/dev/nvme0n1p5 on server0
+2026-03-05 03:23:12,285 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:23:20,922 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     MGS
+Index:      unassigned
+Lustre FS:  
+Mount type: ldiskfs
+Flags:      0x64
+              (MGS first_time update )
+Persistent mount opts: user_xattr,errors=remount-ro
+Parameters:
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   MGS
+	kilobytes     761486336
+	options        -q -O uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -E lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L MGS  -q -O uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -E lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:23:20,923 INFO   - mkfs MDS/MDT index=0 device=/dev/nvme1n1p5 on server0
+2026-03-05 03:23:20,923 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:08,472 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:MDT0000
+Index:      0
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x61
+              (MDT first_time update )
+Persistent mount opts: user_xattr,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:MDT0000
+	kilobytes     781409280
+	options        -J size=4096 -I 1024 -i 2560 -q -O dirdata,uninit_bg,^extents,dir_nlink,quota,project,huge_file,ea_inode,large_dir,^fast_commit,flex_bg -E lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:MDT0000  -J size=4096 -I 1024 -i 2560 -q -O dirdata,uninit_bg,^extents,dir_nlink,quota,project,huge_file,ea_inode,large_dir,^fast_commit,flex_bg -E lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:08,473 INFO   - mount MGT index=0 at /mnt/mgt on server0
+2026-03-05 03:24:08,473 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:08,923 INFO   - mount MDT index=0 at /mnt/mdt0 on server0
+2026-03-05 03:24:08,924 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,059 INFO   - OST mkfs+mount in parallel (32 job(s), max_workers=32)
+2026-03-05 03:24:10,061 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,062 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,065 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,067 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,068 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,069 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,075 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,076 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,078 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,082 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,086 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,086 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,087 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,089 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,090 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,094 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,095 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,098 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,102 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,103 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,103 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,104 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,107 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,107 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,108 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,108 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,113 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,114 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,117 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,118 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,119 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:10,123 DEBUG RUN local: ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:15,312 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0012
+Index:      18
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST0012
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0012  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,314 INFO     * ost index=18 machine=server10: ok
+2026-03-05 03:24:15,353 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0015
+Index:      21
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST0015
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0015  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,354 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST000c
+Index:      12
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST000c
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST000c  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,355 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST000b
+Index:      11
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST000b
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST000b  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,356 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0007
+Index:      7
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST0007
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0007  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,356 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0011
+Index:      17
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST0011
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0011  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,356 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST000a
+Index:      10
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST000a
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST000a  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,356 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0004
+Index:      4
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST0004
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0004  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,356 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST001b
+Index:      27
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST001b
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST001b  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,357 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0017
+Index:      23
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST0017
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0017  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,357 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0005
+Index:      5
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST0005
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0005  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,357 INFO     * ost index=21 machine=server11: ok
+2026-03-05 03:24:15,357 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0003
+Index:      3
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST0003
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0003  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,357 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST000e
+Index:      14
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST000e
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST000e  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,357 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0008
+Index:      8
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST0008
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0008  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,357 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST000f
+Index:      15
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST000f
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST000f  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,358 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0002
+Index:      2
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST0002
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0002  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,358 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0000
+Index:      0
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST0000
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0000  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,358 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST001c
+Index:      28
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST001c
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST001c  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,358 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST001f
+Index:      31
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST001f
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST001f  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,358 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0010
+Index:      16
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST0010
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0010  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,358 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST001d
+Index:      29
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST001d
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST001d  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,358 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0014
+Index:      20
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST0014
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0014  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,358 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0001
+Index:      1
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST0001
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0001  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,358 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST000d
+Index:      13
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST000d
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST000d  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,358 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0009
+Index:      9
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST0009
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0009  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,358 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0013
+Index:      19
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST0013
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0013  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,359 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST001a
+Index:      26
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST001a
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST001a  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,359 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST001e
+Index:      30
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST001e
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST001e  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,359 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0006
+Index:      6
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST0006
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0006  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,359 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0016
+Index:      22
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST0016
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0016  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,359 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0019
+Index:      25
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 763095MB
+formatting backing filesystem ldiskfs on /dev/nvme1n1p5
+	target name   hasanfs:OST0019
+	kilobytes     781409280
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0019  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme1n1p5 781409280k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,359 DEBUG STDOUT (ssh -o ConnectTimeout=240 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+Permanent disk data:
+Target:     hasanfs:OST0018
+Index:      24
+Lustre FS:  hasanfs
+Mount type: ldiskfs
+Flags:      0x62
+              (OST first_time update )
+Persistent mount opts: ,errors=remount-ro
+Parameters: mgsnode=10.10.1.1@tcp
+
+device size = 743639MB
+formatting backing filesystem ldiskfs on /dev/nvme0n1p5
+	target name   hasanfs:OST0018
+	kilobytes     761486336
+	options        -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F
+mkfs_cmd = mke2fs -j -b 4096 -L hasanfs:OST0018  -J size=1024 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,project,huge_file,^fast_commit,flex_bg -G 256 -E resize="4290772992",lazy_journal_init="0",lazy_itable_init="0" -F /dev/nvme0n1p5 761486336k
+Writing CONFIGS/mountdata
+2026-03-05 03:24:15,360 INFO     * ost index=12 machine=server7: ok
+2026-03-05 03:24:15,361 INFO     * ost index=11 machine=server6: ok
+2026-03-05 03:24:15,361 INFO     * ost index=7 machine=server4: ok
+2026-03-05 03:24:15,361 INFO     * ost index=17 machine=server9: ok
+2026-03-05 03:24:15,361 INFO     * ost index=10 machine=server6: ok
+2026-03-05 03:24:15,361 INFO     * ost index=4 machine=server3: ok
+2026-03-05 03:24:15,361 INFO     * ost index=27 machine=server14: ok
+2026-03-05 03:24:15,361 INFO     * ost index=23 machine=server12: ok
+2026-03-05 03:24:15,361 INFO     * ost index=5 machine=server3: ok
+2026-03-05 03:24:15,362 INFO     * ost index=3 machine=server2: ok
+2026-03-05 03:24:15,362 INFO     * ost index=14 machine=server8: ok
+2026-03-05 03:24:15,362 INFO     * ost index=8 machine=server5: ok
+2026-03-05 03:24:15,362 INFO     * ost index=15 machine=server8: ok
+2026-03-05 03:24:15,362 INFO     * ost index=2 machine=server2: ok
+2026-03-05 03:24:15,363 INFO     * ost index=0 machine=server1: ok
+2026-03-05 03:24:15,363 INFO     * ost index=28 machine=server15: ok
+2026-03-05 03:24:15,363 INFO     * ost index=31 machine=server16: ok
+2026-03-05 03:24:15,363 INFO     * ost index=16 machine=server9: ok
+2026-03-05 03:24:15,363 INFO     * ost index=29 machine=server15: ok
+2026-03-05 03:24:15,363 INFO     * ost index=20 machine=server11: ok
+2026-03-05 03:24:15,363 INFO     * ost index=1 machine=server1: ok
+2026-03-05 03:24:15,364 INFO     * ost index=13 machine=server7: ok
+2026-03-05 03:24:15,364 INFO     * ost index=9 machine=server5: ok
+2026-03-05 03:24:15,364 INFO     * ost index=19 machine=server10: ok
+2026-03-05 03:24:15,364 INFO     * ost index=26 machine=server14: ok
+2026-03-05 03:24:15,364 INFO     * ost index=30 machine=server16: ok
+2026-03-05 03:24:15,364 INFO     * ost index=6 machine=server4: ok
+2026-03-05 03:24:15,364 INFO     * ost index=22 machine=server12: ok
+2026-03-05 03:24:15,364 INFO     * ost index=25 machine=server13: ok
+2026-03-05 03:24:15,365 INFO     * ost index=24 machine=server13: ok
+2026-03-05 03:24:15,367 INFO   - Client mounts in parallel (10 job(s), max_workers=10)
+2026-03-05 03:24:15,367 DEBUG RUN local: ssh -o ConnectTimeout=120 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:15,368 DEBUG RUN local: ssh -o ConnectTimeout=120 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:15,370 DEBUG RUN local: ssh -o ConnectTimeout=120 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:15,372 DEBUG RUN local: ssh -o ConnectTimeout=120 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:15,374 DEBUG RUN local: ssh -o ConnectTimeout=120 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:15,374 DEBUG RUN local: ssh -o ConnectTimeout=120 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:15,375 DEBUG RUN local: ssh -o ConnectTimeout=120 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:15,377 DEBUG RUN local: ssh -o ConnectTimeout=120 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:15,379 DEBUG RUN local: ssh -o ConnectTimeout=120 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:15,380 DEBUG RUN local: ssh -o ConnectTimeout=120 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:16,250 INFO     * client mount node7: ok
+2026-03-05 03:24:16,251 INFO     * client mount node3: ok
+2026-03-05 03:24:16,280 INFO     * client mount node5: ok
+2026-03-05 03:24:16,281 INFO     * client mount node6: ok
+2026-03-05 03:24:16,281 INFO     * client mount node8: ok
+2026-03-05 03:24:16,281 INFO     * client mount node1: ok
+2026-03-05 03:24:16,281 INFO     * client mount node2: ok
+2026-03-05 03:24:16,281 INFO     * client mount node9: ok
+2026-03-05 03:24:16,281 INFO     * client mount node4: ok
+2026-03-05 03:24:16,281 INFO     * client mount node0: ok
+2026-03-05 03:24:16,282 INFO [8/8] Verifying mount with lfs df -h from clients...
+2026-03-05 03:24:16,283 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:17,121 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us sudo -i bash -s):
+UUID                       bytes        Used   Available Use% Mounted on
+hasanfs-MDT0000_UUID      439.5G        6.3M      402.2G   1% /mnt/hasanfs[MDT:0] 
+hasanfs-OST0000_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:0] 
+hasanfs-OST0001_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:1] 
+hasanfs-OST0002_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:2] 
+hasanfs-OST0003_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:3] 
+hasanfs-OST0004_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:4] 
+hasanfs-OST0005_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:5] 
+hasanfs-OST0006_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:6] 
+hasanfs-OST0007_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:7] 
+hasanfs-OST0008_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:8] 
+hasanfs-OST0009_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:9] 
+hasanfs-OST000a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:10] 
+hasanfs-OST000b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:11] 
+hasanfs-OST000c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:12] 
+hasanfs-OST000d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:13] 
+hasanfs-OST000e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:14] 
+hasanfs-OST000f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:15] 
+hasanfs-OST0010_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:16] 
+hasanfs-OST0011_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:17] 
+hasanfs-OST0012_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:18] 
+hasanfs-OST0013_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:19] 
+hasanfs-OST0014_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:20] 
+hasanfs-OST0015_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:21] 
+hasanfs-OST0016_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:22] 
+hasanfs-OST0017_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:23] 
+hasanfs-OST0018_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:24] 
+hasanfs-OST0019_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:25] 
+hasanfs-OST001a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:26] 
+hasanfs-OST001b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:27] 
+hasanfs-OST001c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:28] 
+hasanfs-OST001d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:29] 
+hasanfs-OST001e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:30] 
+hasanfs-OST001f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:31] 
+
+filesystem_summary:        22.6T       39.8M       21.5T   1% /mnt/hasanfs
+2026-03-05 03:24:17,121 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:18,086 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us sudo -i bash -s):
+UUID                       bytes        Used   Available Use% Mounted on
+hasanfs-MDT0000_UUID      439.5G        6.3M      402.2G   1% /mnt/hasanfs[MDT:0] 
+hasanfs-OST0000_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:0] 
+hasanfs-OST0001_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:1] 
+hasanfs-OST0002_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:2] 
+hasanfs-OST0003_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:3] 
+hasanfs-OST0004_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:4] 
+hasanfs-OST0005_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:5] 
+hasanfs-OST0006_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:6] 
+hasanfs-OST0007_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:7] 
+hasanfs-OST0008_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:8] 
+hasanfs-OST0009_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:9] 
+hasanfs-OST000a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:10] 
+hasanfs-OST000b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:11] 
+hasanfs-OST000c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:12] 
+hasanfs-OST000d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:13] 
+hasanfs-OST000e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:14] 
+hasanfs-OST000f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:15] 
+hasanfs-OST0010_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:16] 
+hasanfs-OST0011_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:17] 
+hasanfs-OST0012_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:18] 
+hasanfs-OST0013_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:19] 
+hasanfs-OST0014_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:20] 
+hasanfs-OST0015_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:21] 
+hasanfs-OST0016_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:22] 
+hasanfs-OST0017_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:23] 
+hasanfs-OST0018_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:24] 
+hasanfs-OST0019_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:25] 
+hasanfs-OST001a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:26] 
+hasanfs-OST001b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:27] 
+hasanfs-OST001c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:28] 
+hasanfs-OST001d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:29] 
+hasanfs-OST001e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:30] 
+hasanfs-OST001f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:31] 
+
+filesystem_summary:        22.6T       39.8M       21.5T   1% /mnt/hasanfs
+2026-03-05 03:24:18,086 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:18,913 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us sudo -i bash -s):
+UUID                       bytes        Used   Available Use% Mounted on
+hasanfs-MDT0000_UUID      439.5G        6.3M      402.2G   1% /mnt/hasanfs[MDT:0] 
+hasanfs-OST0000_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:0] 
+hasanfs-OST0001_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:1] 
+hasanfs-OST0002_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:2] 
+hasanfs-OST0003_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:3] 
+hasanfs-OST0004_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:4] 
+hasanfs-OST0005_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:5] 
+hasanfs-OST0006_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:6] 
+hasanfs-OST0007_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:7] 
+hasanfs-OST0008_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:8] 
+hasanfs-OST0009_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:9] 
+hasanfs-OST000a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:10] 
+hasanfs-OST000b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:11] 
+hasanfs-OST000c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:12] 
+hasanfs-OST000d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:13] 
+hasanfs-OST000e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:14] 
+hasanfs-OST000f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:15] 
+hasanfs-OST0010_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:16] 
+hasanfs-OST0011_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:17] 
+hasanfs-OST0012_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:18] 
+hasanfs-OST0013_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:19] 
+hasanfs-OST0014_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:20] 
+hasanfs-OST0015_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:21] 
+hasanfs-OST0016_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:22] 
+hasanfs-OST0017_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:23] 
+hasanfs-OST0018_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:24] 
+hasanfs-OST0019_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:25] 
+hasanfs-OST001a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:26] 
+hasanfs-OST001b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:27] 
+hasanfs-OST001c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:28] 
+hasanfs-OST001d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:29] 
+hasanfs-OST001e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:30] 
+hasanfs-OST001f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:31] 
+
+filesystem_summary:        22.6T       39.8M       21.5T   1% /mnt/hasanfs
+2026-03-05 03:24:18,914 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:19,748 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us sudo -i bash -s):
+UUID                       bytes        Used   Available Use% Mounted on
+hasanfs-MDT0000_UUID      439.5G        6.3M      402.2G   1% /mnt/hasanfs[MDT:0] 
+hasanfs-OST0000_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:0] 
+hasanfs-OST0001_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:1] 
+hasanfs-OST0002_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:2] 
+hasanfs-OST0003_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:3] 
+hasanfs-OST0004_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:4] 
+hasanfs-OST0005_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:5] 
+hasanfs-OST0006_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:6] 
+hasanfs-OST0007_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:7] 
+hasanfs-OST0008_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:8] 
+hasanfs-OST0009_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:9] 
+hasanfs-OST000a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:10] 
+hasanfs-OST000b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:11] 
+hasanfs-OST000c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:12] 
+hasanfs-OST000d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:13] 
+hasanfs-OST000e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:14] 
+hasanfs-OST000f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:15] 
+hasanfs-OST0010_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:16] 
+hasanfs-OST0011_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:17] 
+hasanfs-OST0012_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:18] 
+hasanfs-OST0013_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:19] 
+hasanfs-OST0014_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:20] 
+hasanfs-OST0015_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:21] 
+hasanfs-OST0016_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:22] 
+hasanfs-OST0017_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:23] 
+hasanfs-OST0018_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:24] 
+hasanfs-OST0019_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:25] 
+hasanfs-OST001a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:26] 
+hasanfs-OST001b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:27] 
+hasanfs-OST001c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:28] 
+hasanfs-OST001d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:29] 
+hasanfs-OST001e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:30] 
+hasanfs-OST001f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:31] 
+
+filesystem_summary:        22.6T       39.8M       21.5T   1% /mnt/hasanfs
+2026-03-05 03:24:19,749 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:20,524 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us sudo -i bash -s):
+UUID                       bytes        Used   Available Use% Mounted on
+hasanfs-MDT0000_UUID      439.5G        6.3M      402.2G   1% /mnt/hasanfs[MDT:0] 
+hasanfs-OST0000_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:0] 
+hasanfs-OST0001_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:1] 
+hasanfs-OST0002_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:2] 
+hasanfs-OST0003_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:3] 
+hasanfs-OST0004_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:4] 
+hasanfs-OST0005_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:5] 
+hasanfs-OST0006_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:6] 
+hasanfs-OST0007_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:7] 
+hasanfs-OST0008_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:8] 
+hasanfs-OST0009_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:9] 
+hasanfs-OST000a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:10] 
+hasanfs-OST000b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:11] 
+hasanfs-OST000c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:12] 
+hasanfs-OST000d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:13] 
+hasanfs-OST000e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:14] 
+hasanfs-OST000f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:15] 
+hasanfs-OST0010_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:16] 
+hasanfs-OST0011_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:17] 
+hasanfs-OST0012_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:18] 
+hasanfs-OST0013_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:19] 
+hasanfs-OST0014_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:20] 
+hasanfs-OST0015_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:21] 
+hasanfs-OST0016_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:22] 
+hasanfs-OST0017_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:23] 
+hasanfs-OST0018_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:24] 
+hasanfs-OST0019_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:25] 
+hasanfs-OST001a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:26] 
+hasanfs-OST001b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:27] 
+hasanfs-OST001c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:28] 
+hasanfs-OST001d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:29] 
+hasanfs-OST001e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:30] 
+hasanfs-OST001f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:31] 
+
+filesystem_summary:        22.6T       39.8M       21.5T   1% /mnt/hasanfs
+2026-03-05 03:24:20,525 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:21,296 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us sudo -i bash -s):
+UUID                       bytes        Used   Available Use% Mounted on
+hasanfs-MDT0000_UUID      439.5G        6.3M      402.2G   1% /mnt/hasanfs[MDT:0] 
+hasanfs-OST0000_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:0] 
+hasanfs-OST0001_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:1] 
+hasanfs-OST0002_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:2] 
+hasanfs-OST0003_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:3] 
+hasanfs-OST0004_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:4] 
+hasanfs-OST0005_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:5] 
+hasanfs-OST0006_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:6] 
+hasanfs-OST0007_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:7] 
+hasanfs-OST0008_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:8] 
+hasanfs-OST0009_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:9] 
+hasanfs-OST000a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:10] 
+hasanfs-OST000b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:11] 
+hasanfs-OST000c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:12] 
+hasanfs-OST000d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:13] 
+hasanfs-OST000e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:14] 
+hasanfs-OST000f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:15] 
+hasanfs-OST0010_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:16] 
+hasanfs-OST0011_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:17] 
+hasanfs-OST0012_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:18] 
+hasanfs-OST0013_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:19] 
+hasanfs-OST0014_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:20] 
+hasanfs-OST0015_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:21] 
+hasanfs-OST0016_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:22] 
+hasanfs-OST0017_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:23] 
+hasanfs-OST0018_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:24] 
+hasanfs-OST0019_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:25] 
+hasanfs-OST001a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:26] 
+hasanfs-OST001b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:27] 
+hasanfs-OST001c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:28] 
+hasanfs-OST001d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:29] 
+hasanfs-OST001e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:30] 
+hasanfs-OST001f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:31] 
+
+filesystem_summary:        22.6T       39.8M       21.5T   1% /mnt/hasanfs
+2026-03-05 03:24:21,298 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:22,247 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us sudo -i bash -s):
+UUID                       bytes        Used   Available Use% Mounted on
+hasanfs-MDT0000_UUID      439.5G        6.3M      402.2G   1% /mnt/hasanfs[MDT:0] 
+hasanfs-OST0000_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:0] 
+hasanfs-OST0001_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:1] 
+hasanfs-OST0002_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:2] 
+hasanfs-OST0003_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:3] 
+hasanfs-OST0004_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:4] 
+hasanfs-OST0005_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:5] 
+hasanfs-OST0006_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:6] 
+hasanfs-OST0007_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:7] 
+hasanfs-OST0008_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:8] 
+hasanfs-OST0009_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:9] 
+hasanfs-OST000a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:10] 
+hasanfs-OST000b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:11] 
+hasanfs-OST000c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:12] 
+hasanfs-OST000d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:13] 
+hasanfs-OST000e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:14] 
+hasanfs-OST000f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:15] 
+hasanfs-OST0010_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:16] 
+hasanfs-OST0011_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:17] 
+hasanfs-OST0012_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:18] 
+hasanfs-OST0013_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:19] 
+hasanfs-OST0014_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:20] 
+hasanfs-OST0015_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:21] 
+hasanfs-OST0016_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:22] 
+hasanfs-OST0017_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:23] 
+hasanfs-OST0018_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:24] 
+hasanfs-OST0019_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:25] 
+hasanfs-OST001a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:26] 
+hasanfs-OST001b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:27] 
+hasanfs-OST001c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:28] 
+hasanfs-OST001d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:29] 
+hasanfs-OST001e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:30] 
+hasanfs-OST001f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:31] 
+
+filesystem_summary:        22.6T       39.8M       21.5T   1% /mnt/hasanfs
+2026-03-05 03:24:22,248 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:23,306 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us sudo -i bash -s):
+UUID                       bytes        Used   Available Use% Mounted on
+hasanfs-MDT0000_UUID      439.5G        6.3M      402.2G   1% /mnt/hasanfs[MDT:0] 
+hasanfs-OST0000_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:0] 
+hasanfs-OST0001_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:1] 
+hasanfs-OST0002_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:2] 
+hasanfs-OST0003_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:3] 
+hasanfs-OST0004_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:4] 
+hasanfs-OST0005_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:5] 
+hasanfs-OST0006_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:6] 
+hasanfs-OST0007_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:7] 
+hasanfs-OST0008_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:8] 
+hasanfs-OST0009_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:9] 
+hasanfs-OST000a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:10] 
+hasanfs-OST000b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:11] 
+hasanfs-OST000c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:12] 
+hasanfs-OST000d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:13] 
+hasanfs-OST000e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:14] 
+hasanfs-OST000f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:15] 
+hasanfs-OST0010_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:16] 
+hasanfs-OST0011_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:17] 
+hasanfs-OST0012_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:18] 
+hasanfs-OST0013_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:19] 
+hasanfs-OST0014_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:20] 
+hasanfs-OST0015_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:21] 
+hasanfs-OST0016_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:22] 
+hasanfs-OST0017_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:23] 
+hasanfs-OST0018_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:24] 
+hasanfs-OST0019_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:25] 
+hasanfs-OST001a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:26] 
+hasanfs-OST001b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:27] 
+hasanfs-OST001c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:28] 
+hasanfs-OST001d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:29] 
+hasanfs-OST001e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:30] 
+hasanfs-OST001f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:31] 
+
+filesystem_summary:        22.6T       39.8M       21.5T   1% /mnt/hasanfs
+2026-03-05 03:24:23,307 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:24,358 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us sudo -i bash -s):
+UUID                       bytes        Used   Available Use% Mounted on
+hasanfs-MDT0000_UUID      439.5G        6.3M      402.2G   1% /mnt/hasanfs[MDT:0] 
+hasanfs-OST0000_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:0] 
+hasanfs-OST0001_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:1] 
+hasanfs-OST0002_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:2] 
+hasanfs-OST0003_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:3] 
+hasanfs-OST0004_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:4] 
+hasanfs-OST0005_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:5] 
+hasanfs-OST0006_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:6] 
+hasanfs-OST0007_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:7] 
+hasanfs-OST0008_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:8] 
+hasanfs-OST0009_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:9] 
+hasanfs-OST000a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:10] 
+hasanfs-OST000b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:11] 
+hasanfs-OST000c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:12] 
+hasanfs-OST000d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:13] 
+hasanfs-OST000e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:14] 
+hasanfs-OST000f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:15] 
+hasanfs-OST0010_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:16] 
+hasanfs-OST0011_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:17] 
+hasanfs-OST0012_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:18] 
+hasanfs-OST0013_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:19] 
+hasanfs-OST0014_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:20] 
+hasanfs-OST0015_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:21] 
+hasanfs-OST0016_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:22] 
+hasanfs-OST0017_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:23] 
+hasanfs-OST0018_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:24] 
+hasanfs-OST0019_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:25] 
+hasanfs-OST001a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:26] 
+hasanfs-OST001b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:27] 
+hasanfs-OST001c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:28] 
+hasanfs-OST001d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:29] 
+hasanfs-OST001e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:30] 
+hasanfs-OST001f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:31] 
+
+filesystem_summary:        22.6T       39.8M       21.5T   1% /mnt/hasanfs
+2026-03-05 03:24:24,359 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:24:25,318 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us sudo -i bash -s):
+UUID                       bytes        Used   Available Use% Mounted on
+hasanfs-MDT0000_UUID      439.5G        6.3M      402.2G   1% /mnt/hasanfs[MDT:0] 
+hasanfs-OST0000_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:0] 
+hasanfs-OST0001_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:1] 
+hasanfs-OST0002_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:2] 
+hasanfs-OST0003_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:3] 
+hasanfs-OST0004_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:4] 
+hasanfs-OST0005_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:5] 
+hasanfs-OST0006_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:6] 
+hasanfs-OST0007_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:7] 
+hasanfs-OST0008_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:8] 
+hasanfs-OST0009_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:9] 
+hasanfs-OST000a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:10] 
+hasanfs-OST000b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:11] 
+hasanfs-OST000c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:12] 
+hasanfs-OST000d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:13] 
+hasanfs-OST000e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:14] 
+hasanfs-OST000f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:15] 
+hasanfs-OST0010_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:16] 
+hasanfs-OST0011_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:17] 
+hasanfs-OST0012_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:18] 
+hasanfs-OST0013_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:19] 
+hasanfs-OST0014_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:20] 
+hasanfs-OST0015_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:21] 
+hasanfs-OST0016_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:22] 
+hasanfs-OST0017_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:23] 
+hasanfs-OST0018_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:24] 
+hasanfs-OST0019_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:25] 
+hasanfs-OST001a_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:26] 
+hasanfs-OST001b_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:27] 
+hasanfs-OST001c_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:28] 
+hasanfs-OST001d_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:29] 
+hasanfs-OST001e_UUID      714.2G        1.2M      677.8G   1% /mnt/hasanfs[OST:30] 
+hasanfs-OST001f_UUID      732.9G        1.2M      695.6G   1% /mnt/hasanfs[OST:31] 
+
+filesystem_summary:        22.6T       39.8M       21.5T   1% /mnt/hasanfs
+2026-03-05 03:24:25,320 INFO Client verification report: /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/client_lfs_df_report.txt
+2026-03-05 03:24:25,321 INFO Optional step skipped: MPICH setup
+2026-03-05 03:24:25,321 INFO Optional step skipped: Darshan client setup
+2026-03-05 03:24:25,321 INFO Workflow complete.
+2026-03-05 03:24:25,321 INFO Artifacts: /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620
+2026-03-05 03:24:25,321 INFO Detailed log: /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/lustre_setup_logs/lustre_setup_20260305_032207.log

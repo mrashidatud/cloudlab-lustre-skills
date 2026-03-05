@@ -1,0 +1,793 @@
+2026-03-05 03:38:54,744 INFO Starting Lustre CloudLab orchestration
+2026-03-05 03:38:54,745 INFO orchestrator_dir=/Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620
+2026-03-05 03:38:54,745 INFO log_file=/Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/lustre_setup_logs/lustre_setup_20260305_033854.log
+2026-03-05 03:38:54,745 INFO Role model: serverX = MGS/MDS/OSS, nodeX = clients. Servers=17 Clients=10
+2026-03-05 03:38:54,745 INFO [1/8] Validating SSH access + root switch for 27 machines...
+2026-03-05 03:38:54,745 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:55,088 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+0
+server0
+2026-03-05 03:38:55,089 INFO   - server0: ok
+2026-03-05 03:38:55,089 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:55,458 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+0
+server1
+2026-03-05 03:38:55,458 INFO   - server1: ok
+2026-03-05 03:38:55,458 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:55,707 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+0
+server2
+2026-03-05 03:38:55,707 INFO   - server2: ok
+2026-03-05 03:38:55,707 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:56,072 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+0
+server3
+2026-03-05 03:38:56,072 INFO   - server3: ok
+2026-03-05 03:38:56,072 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:56,385 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+0
+server4
+2026-03-05 03:38:56,385 INFO   - server4: ok
+2026-03-05 03:38:56,385 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:56,660 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+0
+server5
+2026-03-05 03:38:56,661 INFO   - server5: ok
+2026-03-05 03:38:56,661 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:56,922 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+0
+server6
+2026-03-05 03:38:56,922 INFO   - server6: ok
+2026-03-05 03:38:56,923 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:57,256 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+0
+server7
+2026-03-05 03:38:57,256 INFO   - server7: ok
+2026-03-05 03:38:57,256 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:57,548 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+0
+server8
+2026-03-05 03:38:57,549 INFO   - server8: ok
+2026-03-05 03:38:57,549 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:57,812 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+0
+server9
+2026-03-05 03:38:57,812 INFO   - server9: ok
+2026-03-05 03:38:57,813 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:58,158 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+0
+server10
+2026-03-05 03:38:58,159 INFO   - server10: ok
+2026-03-05 03:38:58,159 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:58,421 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+0
+server11
+2026-03-05 03:38:58,421 INFO   - server11: ok
+2026-03-05 03:38:58,421 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:58,774 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+0
+server12
+2026-03-05 03:38:58,775 INFO   - server12: ok
+2026-03-05 03:38:58,775 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:59,117 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+0
+server13
+2026-03-05 03:38:59,118 INFO   - server13: ok
+2026-03-05 03:38:59,118 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:59,378 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+0
+server14
+2026-03-05 03:38:59,379 INFO   - server14: ok
+2026-03-05 03:38:59,379 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:38:59,740 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+0
+server15
+2026-03-05 03:38:59,741 INFO   - server15: ok
+2026-03-05 03:38:59,741 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:00,006 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+0
+server16
+2026-03-05 03:39:00,007 INFO   - server16: ok
+2026-03-05 03:39:00,007 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:00,736 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us sudo -i bash -s):
+0
+node0
+2026-03-05 03:39:00,736 INFO   - node0: ok
+2026-03-05 03:39:00,737 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:01,399 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us sudo -i bash -s):
+0
+node1
+2026-03-05 03:39:01,399 INFO   - node1: ok
+2026-03-05 03:39:01,400 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:02,060 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us sudo -i bash -s):
+0
+node2
+2026-03-05 03:39:02,060 INFO   - node2: ok
+2026-03-05 03:39:02,060 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:02,789 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us sudo -i bash -s):
+0
+node3
+2026-03-05 03:39:02,790 INFO   - node3: ok
+2026-03-05 03:39:02,790 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:03,439 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us sudo -i bash -s):
+0
+node4
+2026-03-05 03:39:03,439 INFO   - node4: ok
+2026-03-05 03:39:03,439 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:04,109 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us sudo -i bash -s):
+0
+node5
+2026-03-05 03:39:04,110 INFO   - node5: ok
+2026-03-05 03:39:04,110 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:04,897 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us sudo -i bash -s):
+0
+node6
+2026-03-05 03:39:04,898 INFO   - node6: ok
+2026-03-05 03:39:04,898 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:05,603 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us sudo -i bash -s):
+0
+node7
+2026-03-05 03:39:05,604 INFO   - node7: ok
+2026-03-05 03:39:05,604 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:06,262 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us sudo -i bash -s):
+0
+node8
+2026-03-05 03:39:06,263 INFO   - node8: ok
+2026-03-05 03:39:06,263 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:06,991 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us sudo -i bash -s):
+0
+node9
+2026-03-05 03:39:06,992 INFO   - node9: ok
+2026-03-05 03:39:06,995 INFO [2/8] Discovering per-machine 10.10.1.x interface names...
+2026-03-05 03:39:06,995 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:07,264 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.1/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.88/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963779sec preferred_lft 4294963779sec
+2026-03-05 03:39:07,264 INFO   - server0: ens1f0 (10.10.1.1/24)
+2026-03-05 03:39:07,265 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:07,605 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.2/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.128/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963778sec preferred_lft 4294963778sec
+2026-03-05 03:39:07,606 INFO   - server1: ens1f0 (10.10.1.2/24)
+2026-03-05 03:39:07,606 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:07,880 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.3/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.96/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963781sec preferred_lft 4294963781sec
+2026-03-05 03:39:07,880 INFO   - server2: ens1f0 (10.10.1.3/24)
+2026-03-05 03:39:07,880 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:08,200 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.4/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.101/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963781sec preferred_lft 4294963781sec
+2026-03-05 03:39:08,200 INFO   - server3: ens1f0 (10.10.1.4/24)
+2026-03-05 03:39:08,201 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:08,570 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.5/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.10/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963780sec preferred_lft 4294963780sec
+2026-03-05 03:39:08,571 INFO   - server4: ens1f0 (10.10.1.5/24)
+2026-03-05 03:39:08,571 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:08,830 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.6/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.89/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963780sec preferred_lft 4294963780sec
+2026-03-05 03:39:08,831 INFO   - server5: ens1f0 (10.10.1.6/24)
+2026-03-05 03:39:08,831 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:09,160 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.7/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.49/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963780sec preferred_lft 4294963780sec
+2026-03-05 03:39:09,160 INFO   - server6: ens1f0 (10.10.1.7/24)
+2026-03-05 03:39:09,161 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:09,471 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.8/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.103/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963780sec preferred_lft 4294963780sec
+2026-03-05 03:39:09,472 INFO   - server7: ens1f0 (10.10.1.8/24)
+2026-03-05 03:39:09,472 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:09,774 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.9/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.100/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963780sec preferred_lft 4294963780sec
+2026-03-05 03:39:09,775 INFO   - server8: ens1f0 (10.10.1.9/24)
+2026-03-05 03:39:09,775 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:10,133 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.10/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.102/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963784sec preferred_lft 4294963784sec
+2026-03-05 03:39:10,133 INFO   - server9: ens1f0 (10.10.1.10/24)
+2026-03-05 03:39:10,134 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:10,449 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.11/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.131/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963777sec preferred_lft 4294963777sec
+2026-03-05 03:39:10,450 INFO   - server10: ens1f0 (10.10.1.11/24)
+2026-03-05 03:39:10,450 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:10,737 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.12/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.32/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963775sec preferred_lft 4294963775sec
+2026-03-05 03:39:10,738 INFO   - server11: ens1f0 (10.10.1.12/24)
+2026-03-05 03:39:10,738 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:11,030 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.13/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.36/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963777sec preferred_lft 4294963777sec
+2026-03-05 03:39:11,030 INFO   - server12: ens1f0 (10.10.1.13/24)
+2026-03-05 03:39:11,031 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:11,365 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.14/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.9/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963778sec preferred_lft 4294963778sec
+2026-03-05 03:39:11,365 INFO   - server13: ens1f0 (10.10.1.14/24)
+2026-03-05 03:39:11,366 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:11,700 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.15/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.115/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963779sec preferred_lft 4294963779sec
+2026-03-05 03:39:11,701 INFO   - server14: ens1f0 (10.10.1.15/24)
+2026-03-05 03:39:11,701 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:11,988 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.16/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.13/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963776sec preferred_lft 4294963776sec
+2026-03-05 03:39:11,989 INFO   - server15: ens1f0 (10.10.1.16/24)
+2026-03-05 03:39:11,989 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:12,321 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.17/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.44/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294963774sec preferred_lft 4294963774sec
+2026-03-05 03:39:12,321 INFO   - server16: ens1f0 (10.10.1.17/24)
+2026-03-05 03:39:12,322 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:13,021 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er111.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.18/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.111/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294936577sec preferred_lft 4294936577sec
+2026-03-05 03:39:13,022 INFO   - node0: ens1f0 (10.10.1.18/24)
+2026-03-05 03:39:13,023 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:13,680 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er024.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.19/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.24/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294936577sec preferred_lft 4294936577sec
+2026-03-05 03:39:13,681 INFO   - node1: ens1f0 (10.10.1.19/24)
+2026-03-05 03:39:13,681 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:14,365 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er045.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.20/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.45/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294936572sec preferred_lft 4294936572sec
+2026-03-05 03:39:14,365 INFO   - node2: ens1f0 (10.10.1.20/24)
+2026-03-05 03:39:14,365 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:15,024 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er112.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.21/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.112/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294936572sec preferred_lft 4294936572sec
+2026-03-05 03:39:15,025 INFO   - node3: ens1f0 (10.10.1.21/24)
+2026-03-05 03:39:15,025 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:15,681 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er090.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.22/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.90/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294936576sec preferred_lft 4294936576sec
+2026-03-05 03:39:15,681 INFO   - node4: ens1f0 (10.10.1.22/24)
+2026-03-05 03:39:15,681 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:16,463 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er072.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.23/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.72/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294936571sec preferred_lft 4294936571sec
+2026-03-05 03:39:16,464 INFO   - node5: ens1f0 (10.10.1.23/24)
+2026-03-05 03:39:16,464 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:17,117 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er086.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.24/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.86/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294936569sec preferred_lft 4294936569sec
+2026-03-05 03:39:17,118 INFO   - node6: ens1f0 (10.10.1.24/24)
+2026-03-05 03:39:17,118 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:17,774 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er104.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.25/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.104/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294936569sec preferred_lft 4294936569sec
+2026-03-05 03:39:17,775 INFO   - node7: ens1f0 (10.10.1.25/24)
+2026-03-05 03:39:17,775 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:18,535 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er041.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.26/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.41/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294936572sec preferred_lft 4294936572sec
+2026-03-05 03:39:18,536 INFO   - node8: ens1f0 (10.10.1.26/24)
+2026-03-05 03:39:18,536 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:19,188 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er046.utah.cloudlab.us sudo -i bash -s):
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: ens1f0    inet 10.10.1.27/24 brd 10.10.1.255 scope global ens1f0\       valid_lft forever preferred_lft forever
+4: eno12399    inet 128.110.220.46/21 brd 128.110.223.255 scope global dynamic eno12399\       valid_lft 4294936570sec preferred_lft 4294936570sec
+2026-03-05 03:39:19,189 INFO   - node9: ens1f0 (10.10.1.27/24)
+2026-03-05 03:39:19,191 INFO [3/8] Discovering server disks via lsblk...
+2026-03-05 03:39:19,192 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:19,580 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:19,581 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:19,844 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:19,845 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:20,178 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:20,179 INFO   - server0: 2 disk(s)
+2026-03-05 03:39:20,180 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:20,501 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:20,501 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:20,857 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:20,858 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:21,147 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:21,148 INFO   - server1: 2 disk(s)
+2026-03-05 03:39:21,148 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:21,449 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:21,450 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:21,770 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:21,771 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:22,070 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:22,070 INFO   - server2: 2 disk(s)
+2026-03-05 03:39:22,071 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:22,374 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:22,375 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:22,711 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:22,712 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:22,967 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:22,968 INFO   - server3: 2 disk(s)
+2026-03-05 03:39:22,968 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:23,314 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:23,314 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:23,649 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:23,650 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:24,073 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:24,074 INFO   - server4: 2 disk(s)
+2026-03-05 03:39:24,074 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:24,385 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:24,385 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:24,697 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:24,697 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:24,993 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:24,994 INFO   - server5: 2 disk(s)
+2026-03-05 03:39:24,994 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:25,331 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:25,332 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:25,600 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:25,600 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:25,978 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:25,978 INFO   - server6: 2 disk(s)
+2026-03-05 03:39:25,979 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:26,280 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:26,280 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:26,648 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:26,648 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:26,997 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:26,997 INFO   - server7: 2 disk(s)
+2026-03-05 03:39:26,997 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:27,293 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:27,293 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:27,607 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:27,607 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:27,955 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:27,956 INFO   - server8: 2 disk(s)
+2026-03-05 03:39:27,956 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:28,229 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 745.2G disk
+nvme0n1 745.2G disk
+2026-03-05 03:39:28,230 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:28,580 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:28,581 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:28,851 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:28,851 INFO   - server9: 2 disk(s)
+2026-03-05 03:39:28,852 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:29,170 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:29,171 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:29,537 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:29,537 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:29,831 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:29,832 INFO   - server10: 2 disk(s)
+2026-03-05 03:39:29,832 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:30,141 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:30,141 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:30,449 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:30,449 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:30,788 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:30,788 INFO   - server11: 2 disk(s)
+2026-03-05 03:39:30,789 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:31,105 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:31,105 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:31,363 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:31,363 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:31,728 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:31,728 INFO   - server12: 2 disk(s)
+2026-03-05 03:39:31,728 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:31,985 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 745.2G disk
+nvme0n1 745.2G disk
+2026-03-05 03:39:31,985 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:32,326 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:32,330 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:32,671 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:32,672 INFO   - server13: 2 disk(s)
+2026-03-05 03:39:32,672 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:32,950 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 745.2G disk
+nvme0n1 745.2G disk
+2026-03-05 03:39:32,951 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:33,290 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:33,291 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:33,570 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:33,570 INFO   - server14: 2 disk(s)
+2026-03-05 03:39:33,571 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:33,914 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:33,915 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:34,245 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:34,246 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:34,513 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:34,514 INFO   - server15: 2 disk(s)
+2026-03-05 03:39:34,514 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:34,899 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 745.2G disk
+nvme1n1 745.2G disk
+2026-03-05 03:39:34,900 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:35,301 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+nvme0n1 disk
+nvme0n1p1 part
+nvme0n1p2 part
+nvme0n1p5 part
+2026-03-05 03:39:35,302 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:35,626 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+nvme1n1 disk
+nvme1n1p1 part
+nvme1n1p5 part
+2026-03-05 03:39:35,626 INFO   - server16: 2 disk(s)
+2026-03-05 03:39:35,632 INFO Disk inventory saved to: /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/disk_inventory.csv
+2026-03-05 03:39:35,632 INFO Disk inventory is available at /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/disk_inventory.csv. Use it to tune partition_targets_json if needed.
+2026-03-05 03:39:35,634 INFO Resolved partition plan saved to: /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/partition_plan_resolved.csv
+2026-03-05 03:39:35,634 INFO Partitioning step skipped (run_partitioning=no)
+2026-03-05 03:39:35,634 INFO [5/8] Validating partition availability after optional reboot...
+2026-03-05 03:39:35,635 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:35,985 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/mgt
+2026-03-05 03:39:35,986 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:36,360 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er088.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/mdt0
+2026-03-05 03:39:36,361 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:36,631 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost0
+2026-03-05 03:39:36,632 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:36,973 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er128.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost1
+2026-03-05 03:39:36,973 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:37,283 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost18
+2026-03-05 03:39:37,284 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:37,636 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er131.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost19
+2026-03-05 03:39:37,637 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:38,019 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost20
+2026-03-05 03:39:38,019 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:38,284 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er032.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost21
+2026-03-05 03:39:38,285 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:38,630 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost22
+2026-03-05 03:39:38,631 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:38,977 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er036.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost23
+2026-03-05 03:39:38,977 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:39,284 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost24
+2026-03-05 03:39:39,284 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:39,587 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er009.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost25
+2026-03-05 03:39:39,588 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:39,864 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost26
+2026-03-05 03:39:39,865 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:40,197 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er115.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost27
+2026-03-05 03:39:40,198 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:40,553 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost28
+2026-03-05 03:39:40,554 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:40,809 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er013.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost29
+2026-03-05 03:39:40,809 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:41,169 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost30
+2026-03-05 03:39:41,169 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:41,440 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er044.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost31
+2026-03-05 03:39:41,440 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:41,753 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost2
+2026-03-05 03:39:41,753 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:42,010 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er096.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost3
+2026-03-05 03:39:42,010 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:42,353 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost4
+2026-03-05 03:39:42,353 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:42,727 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er101.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost5
+2026-03-05 03:39:42,728 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:42,966 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost6
+2026-03-05 03:39:42,966 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:43,274 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er010.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost7
+2026-03-05 03:39:43,274 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:43,531 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost8
+2026-03-05 03:39:43,532 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:43,860 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er089.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost9
+2026-03-05 03:39:43,861 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:44,215 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost10
+2026-03-05 03:39:44,216 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:44,524 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er049.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost11
+2026-03-05 03:39:44,524 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:44,812 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost12
+2026-03-05 03:39:44,813 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:45,129 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er103.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost13
+2026-03-05 03:39:45,130 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:45,448 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost14
+2026-03-05 03:39:45,449 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:45,782 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er100.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost15
+2026-03-05 03:39:45,782 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:46,040 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme0n1 disk 
+/dev/nvme0n1p1 part /
+/dev/nvme0n1p2 part 
+/dev/nvme0n1p5 part /mnt/ost16
+2026-03-05 03:39:46,041 DEBUG RUN local: ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s
+2026-03-05 03:39:46,378 DEBUG STDOUT (ssh -o ConnectTimeout=60 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mrashid2@er102.utah.cloudlab.us sudo -i bash -s):
+/dev/nvme1n1 disk 
+/dev/nvme1n1p1 part 
+/dev/nvme1n1p5 part /mnt/ost17
+2026-03-05 03:39:46,381 INFO Partition validation report: /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/partition_validation.csv
+2026-03-05 03:39:46,382 INFO Filesystem=hasanfs MGT server=server0 MGS NID=10.10.1.1@tcp
+2026-03-05 03:39:46,383 INFO Mount plan saved to: /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/lustre_mount_plan.csv
+2026-03-05 03:39:46,384 INFO Mount step skipped (execute_mount=no). Review /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/lustre_mount_plan.csv and rerun.
+2026-03-05 03:39:46,384 INFO Optional step skipped: MPICH setup
+2026-03-05 03:39:46,384 INFO Optional step skipped: Darshan client setup
+2026-03-05 03:39:46,384 INFO Running optional step: Software inventory probe
+2026-03-05 03:39:46,384 DEBUG RUN local: python3 /Users/user/dirlab/repos/hpc-io-stack-tuning/skills/lustre-cloudlab-orchestrator/scripts/software_inventory_probe.py --orchestrator-dir /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620 --machine-id node0 --ssh-timeout-seconds 60
+2026-03-05 03:40:01,411 DEBUG STDOUT (python3 /Users/user/dirlab/repos/hpc-io-stack-tuning/skills/lustre-cloudlab-orchestrator/scripts/software_inventory_probe.py --orchestrator-dir /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620 --machine-id node0 --ssh-timeout-seconds 60):
+Starting software probe for machine_id=node0
+orchestrator_dir=/Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620
+filesystem_name=hasanfs
+2026-03-05 03:40:01,412 DEBUG STDERR (python3 /Users/user/dirlab/repos/hpc-io-stack-tuning/skills/lustre-cloudlab-orchestrator/scripts/software_inventory_probe.py --orchestrator-dir /Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620 --machine-id node0 --ssh-timeout-seconds 60):
+ERROR: Binary probe failed: python3|present|/custom-install/package-managers/miniconda3/envs/ml_test_env/bin/python3|Python 3.10.14
+pip3|present|/custom-install/package-managers/miniconda3/envs/ml_test_env/bin/pip3|pip 24.2 from /custom-install/package-managers/miniconda3/envs/ml_test_env/lib/python3.10/site-packages/pip (python 3.10)
+gcc|present|/opt/rh/gcc-toolset-13/root/usr/bin/gcc|gcc (GCC) 13.2.1 20231205 (Red Hat 13.2.1-6)
+g++|present|/opt/rh/gcc-toolset-13/root/usr/bin/g++|g++ (GCC) 13.2.1 20231205 (Red Hat 13.2.1-6)
+gfortran|present|/opt/rh/gcc-toolset-13/root/usr/bin/gfortran|GNU Fortran (GCC) 13.2.1 20231205 (Red Hat 13.2.1-6)
+cmake|present|/bin/cmake|cmake version 3.26.5
+spack|present|spack|0.23.0.dev0 (6df831ef00bec38d7f5f0cf5d1fb0c53e4573aa0)
+conda|present|/custom-install/package-managers/miniconda3/condabin/conda|conda 24.7.1
+mpicc|present|/custom-install/hpc-tools/mpich-4.3.0/install/bin/mpicc|gcc (GCC) 13.2.1 20231205 (Red Hat 13.2.1-6)
+mpiexec|present|/custom-install/hpc-tools/mpich-4.3.0/install/bin/mpiexec|HYDRA build details:
+h5pcc|present|/custom-install/hpc-tools/hdf5-1.14.4-3/install/bin/h5pcc|gcc (GCC) 13.2.1 20231205 (Red Hat 13.2.1-6)
+h5cc|missing||

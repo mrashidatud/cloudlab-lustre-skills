@@ -1,0 +1,21 @@
+input_key,what_is_user_inputting,sample_value_range_or_example,default_value,actual_input
+orchestrator_dir,Required absolute path where inputs outputs and logs will be read/written,/Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620,,/Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620
+filesystem_name,Lustre filesystem name,hasanfs,hasanfs,
+mgt_server_id,Server ID where MGS/MGT will be created,server0,server0,
+mdt_count,Number of MDT targets to create,1..N,1,
+ost_count,Number of OST targets to create,1..N,1,32
+mgs_nid_ip,MGS NID IP for mount/mkfs (AUTO resolves from mgt_server_id 10.10.1.x),AUTO or 10.10.1.1,AUTO,
+partition_targets_json,Partition demand plan: AUTO_EXISTING_PARTITIONED_DISKS AUTO_ONE_PER_DISK or JSON per server/disk,"AUTO_EXISTING_PARTITIONED_DISKS | AUTO_ONE_PER_DISK | {""server0"":{""/dev/nvme0n1"":1,""/dev/nvme1n1"":1}}",AUTO_EXISTING_PARTITIONED_DISKS,AUTO_ONE_PER_DISK
+run_partitioning,If yes the script will perform destructive partition creation/removal on server disks; if no it only plans/validates,yes/no,no,no
+reboot_after_partitioning,Reboot touched servers after partitioning,yes/no,yes,
+reboot_wait_seconds,Seconds to wait after reboot before reconnect checks,60..240,120,
+execute_mount,Execute mkfs and Lustre mounts on servers and clients,yes/no,no,yes
+verify_client_lfs_df,Run lfs df -h on each client after mount step,yes/no,yes,
+ssh_timeout_seconds,SSH connect/command timeout in seconds,5..60,20,60
+strict_host_key_checking,SSH strict host key checking mode,yes/no,no,
+optional_run_mpich_setup,Run optional MPICH setup helper script,yes/no,no,yes
+optional_run_darshan_setup,Run optional Darshan setup helper script,yes/no,no,yes
+darshan_version,Darshan version to enforce in optional setup,3.4.7,3.4.7,
+mount_operation,Mount lifecycle action to execute when execute_mount=yes,format_and_mount | unmount_remount | unmount_reformat_remount,format_and_mount,unmount_remount
+optional_generate_software_inventory,Run optional software inventory probe on one machine and write report artifacts,yes/no,no,no
+software_inventory_machine_id,Machine ID used for software inventory probe,node0,node0,node0

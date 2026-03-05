@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lustre CloudLab Orchestrator"
+  short_description: "Automate CSV-driven Lustre setup for CloudLab clusters"
+  default_prompt: "Run Lustre setup from a required orchestrator directory using CSV inputs, root-only SSH validation, partition planning, mount planning, and optional MPICH/Darshan steps."
