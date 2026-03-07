@@ -98,6 +98,11 @@ if ! grep -q "${DARSHAN_VERSION}" "\${RUNTIME_SCRIPT}" "\${UTIL_SCRIPT}"; then
   exit 1
 fi
 
+# Dynamically ensure darshan_util_setup.sh configures with bzlib support.
+if ! grep -q -- "--with-bzlib=/usr" "\${UTIL_SCRIPT}"; then
+  sed -i '/--enable-pydarshan/a\\    --with-bzlib=/usr' "\${UTIL_SCRIPT}"
+fi
+
 if [[ -f "\${DARSHAN_LIB}" ]]; then
   echo "Darshan library already exists at \${DARSHAN_LIB}; skipping runtime/util setup."
 else
