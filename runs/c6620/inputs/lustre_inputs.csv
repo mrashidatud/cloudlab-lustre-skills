@@ -15,6 +15,7 @@ ssh_timeout_seconds,SSH connect/command timeout in seconds,5..60,20,60
 strict_host_key_checking,SSH strict host key checking mode,yes/no,no,
 optional_run_mpich_setup,Run optional MPICH setup helper script,yes/no,no,yes
 optional_run_darshan_setup,Run optional Darshan setup helper script,yes/no,no,yes
+optional_run_globus_setup,Run optional local Globus Connect Personal setup helper script requires local root,yes/no,no,no
 darshan_version,Darshan version to enforce in optional setup,3.4.7,3.4.7,
 mount_operation,Mount lifecycle action to execute when execute_mount=yes,format_and_mount | unmount_remount | unmount_reformat_remount,format_and_mount,unmount_remount
 optional_generate_software_inventory,Run optional software inventory probe on one machine and write report artifacts,yes/no,no,no

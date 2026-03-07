@@ -1,6 +1,6 @@
 ---
 name: lustre-cloudlab-orchestrator
-description: Automate Lustre filesystem setup for CloudLab clusters from a local orchestrator directory using CSV-controlled inputs and machine SSH mappings. Use when users need to collect machine layout, validate root SSH access, discover interfaces/disks, optionally create server partitions, generate MGT/MDT/OST mount plans, run Lustre mounts, verify clients with lfs df -h, and optionally run MPICH and Darshan setup steps.
+description: Automate Lustre filesystem setup for CloudLab clusters from a local orchestrator directory using CSV-controlled inputs and machine SSH mappings. Use when users need to collect machine layout, validate root SSH access, discover interfaces/disks, optionally create server partitions, generate MGT/MDT/OST mount plans, run Lustre mounts, verify clients with lfs df -h, and optionally run MPICH, Darshan, and Globus setup steps.
 ---
 
 # Lustre CloudLab Orchestrator
@@ -21,6 +21,7 @@ Skill-local helper scripts (updated versions):
 - `scripts/mount_lustre.sh`
 - `scripts/mpich_setup.sh`
 - `scripts/darshan_setup_clients.sh`
+- `scripts/setup_globus_personal.sh`
 - `scripts/software_inventory_probe.py` (software/filesystem setup probe)
 
 ## Workflow
@@ -84,11 +85,17 @@ See [references/software_stack_knowledge.md](references/software_stack_knowledge
 The workflow can call these skill-local scripts:
 - `scripts/mpich_setup.sh`
 - `scripts/darshan_setup_clients.sh`
+- `scripts/setup_globus_personal.sh` (runs locally; requires local root when enabled)
 
 Enable via `lustre_inputs.csv`:
 - `optional_run_mpich_setup=yes`
 - `optional_run_darshan_setup=yes`
+- `optional_run_globus_setup=yes`
 - `optional_generate_software_inventory=yes`
+
+When `optional_run_globus_setup=yes`:
+- `filesystem_name` is passed automatically to `setup_globus_personal.sh`.
+- owner username is inferred automatically from `machine_ssh_map.csv` SSH commands (prefers `node0` user).
 
 Software inventory probe (standalone):
 

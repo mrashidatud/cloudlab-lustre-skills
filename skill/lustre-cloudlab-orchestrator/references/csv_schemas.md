@@ -21,6 +21,9 @@ Important inputs:
   - Remount modes resolve the exact block devices from currently mounted Lustre targets before unmount; if Lustre is not mounted, use `format_and_mount` first.
 - `optional_generate_software_inventory`: If `yes`, run machine-level software probe and write inventory artifacts.
 - `software_inventory_machine_id`: Machine ID to probe (for example `node0`); must exist in `machine_ssh_map.csv`.
+- `optional_run_globus_setup`: If `yes`, run local `setup_globus_personal.sh` helper. This step must be executed by a local root user.
+  - Filesystem argument is taken from `filesystem_name`.
+  - Owner username is inferred from `machine_ssh_map.csv` SSH commands (prefers `node0` user when present).
 - `partition_targets_json`: Defines how many Lustre-target partitions should be available per server disk.
   - `AUTO_EXISTING_PARTITIONED_DISKS`: Auto-select one target only on disks that already contain partitions.
   - `AUTO_ONE_PER_DISK`: Auto-select one target per discovered disk (including currently unpartitioned disks; may require partitioning first).

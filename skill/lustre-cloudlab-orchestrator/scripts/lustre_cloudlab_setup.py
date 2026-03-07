@@ -8,6 +8,7 @@ import csv
 import datetime as dt
 import json
 import logging
+import os
 import re
 import shlex
 import subprocess
@@ -142,6 +143,13 @@ INPUT_SCHEMA_ROWS = [
     {
         "input_key": "optional_run_darshan_setup",
         "what_is_user_inputting": "Run optional Darshan post-setup script",
+        "sample_value_range_or_example": "yes/no",
+        "default_value": "no",
+        "actual_input": "",
+    },
+    {
+        "input_key": "optional_run_globus_setup",
+        "what_is_user_inputting": "Run optional local Globus Connect Personal setup helper script (requires local root)",
         "sample_value_range_or_example": "yes/no",
         "default_value": "no",
         "actual_input": "",
@@ -1590,6 +1598,68 @@ def normalize_mount_operation(raw_value: str) -> str:
     )
 
 
+def extract_user_from_ssh_command(ssh_command: str) -> str:
+    """Best-effort SSH username extraction from machine_ssh_map ssh_command."""
+    try:
+        parts = shlex.split(ssh_command)
+    except ValueError:
+        return ""
+    if not parts or parts[0] != "ssh":
+        return ""
+
+    if "-l" in parts:
+        idx = parts.index("-l")
+        if idx + 1 < len(parts):
+            return parts[idx + 1]
+
+    target = parts[-1]
+    if "@" in target:
+        return target.split("@", 1)[0]
+    return ""
+
+
+def infer_globus_owner_user(machines: List[Machine], logger: logging.Logger) -> str:
+    """Infer Globus owner from SSH map; fallback to local env; final fallback is mrashid2."""
+    node0 = next((m for m in machines if m.machine_id == "node0"), None)
+    if node0:
+        node0_user = extract_user_from_ssh_command(node0.ssh_command)
+        if node0_user:
+            logger.info("Globus owner user inferred from node0 ssh_command: %s", node0_user)
+            return node0_user
+
+    users = []
+    for machine in machines:
+        user = extract_user_from_ssh_command(machine.ssh_command)
+        if user:
+            users.append(user)
+
+    if users:
+        unique_users = sorted(set(users))
+        selected = unique_users[0]
+        if len(unique_users) > 1:
+            logger.warning(
+                "Multiple SSH users found in machine_ssh_map.csv (%s); selecting %s for Globus owner.",
+                ",".join(unique_users),
+                selected,
+            )
+        else:
+            logger.info("Globus owner user inferred from machine_ssh_map.csv: %s", selected)
+        return selected
+
+    env_user = (os.environ.get("SUDO_USER") or os.environ.get("USER") or "").strip()
+    if env_user:
+        logger.warning(
+            "Could not infer SSH user from machine_ssh_map.csv; using local environment user: %s",
+            env_user,
+        )
+        return env_user
+
+    logger.warning(
+        "Could not infer Globus owner user from SSH map or environment; using fallback default: mrashid2"
+    )
+    return "mrashid2"
+
+
 def run_workflow(orchestrator_dir: Path) -> int:
     inputs_path = orchestrator_dir / "lustre_inputs.csv"
     map_path = orchestrator_dir / "machine_ssh_map.csv"
@@ -1809,7 +1879,11 @@ def run_workflow(orchestrator_dir: Path) -> int:
 
     optional_mpich = to_bool(values.get("optional_run_mpich_setup", "no"), default=False)
     optional_darshan = to_bool(values.get("optional_run_darshan_setup", "no"), default=False)
+    optional_globus = to_bool(values.get("optional_run_globus_setup", "no"), default=False)
     darshan_version = (values.get("darshan_version", "3.4.7") or "3.4.7").strip()
+    globus_owner_user = "mrashid2"
+    if optional_globus:
+        globus_owner_user = infer_globus_owner_user(machines, logger)
     optional_sw_inventory = to_bool(
         values.get("optional_generate_software_inventory", "no"),
         default=False,
@@ -1833,6 +1907,15 @@ def run_workflow(orchestrator_dir: Path) -> int:
         optional_darshan,
         "Darshan client setup",
         ["bash", str(darshan_script), str(map_path), fs_name, darshan_version],
+        timeout_seconds,
+        logger,
+    )
+
+    globus_script = script_dir / "setup_globus_personal.sh"
+    run_optional_script(
+        optional_globus,
+        "Globus Connect Personal setup (local root)",
+        ["bash", str(globus_script), globus_owner_user, fs_name],
         timeout_seconds,
         logger,
     )
