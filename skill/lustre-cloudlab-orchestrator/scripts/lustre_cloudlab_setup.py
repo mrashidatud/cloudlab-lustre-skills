@@ -120,6 +120,13 @@ INPUT_SCHEMA_ROWS = [
         "actual_input": "",
     },
     {
+        "input_key": "allow_degraded_ost_mounts",
+        "what_is_user_inputting": "If yes, continue setup when some OST mount jobs fail and keep successful OSTs online",
+        "sample_value_range_or_example": "yes/no",
+        "default_value": "no",
+        "actual_input": "",
+    },
+    {
         "input_key": "ssh_timeout_seconds",
         "what_is_user_inputting": "SSH connect/command timeout",
         "sample_value_range_or_example": "5..60",
@@ -863,8 +870,8 @@ def list_disk_partitions(
     timeout_seconds: int,
     strict_host_key_checking: bool,
     logger: logging.Logger,
-) -> List[Tuple[str, str]]:
-    cmd = f"lsblk -nrpo NAME,TYPE,MOUNTPOINT {shlex.quote(disk)}"
+) -> List[Tuple[str, str, int]]:
+    cmd = f"lsblk -brnpo NAME,TYPE,SIZE,MOUNTPOINT {shlex.quote(disk)}"
     result = run_remote_as_root(
         machine,
         cmd,
@@ -879,15 +886,19 @@ def list_disk_partitions(
 
     out = []
     for line in [line.strip() for line in result.stdout.splitlines() if line.strip()]:
-        fields = line.split(None, 2)
-        if len(fields) < 2:
+        fields = line.split(None, 3)
+        if len(fields) < 3:
             continue
         name = fields[0]
         field_type = fields[1]
+        try:
+            size_bytes = int(fields[2])
+        except ValueError:
+            size_bytes = 0
         if field_type != "part":
             continue
-        mountpoint = fields[2] if len(fields) > 2 else ""
-        out.append((name, mountpoint))
+        mountpoint = fields[3] if len(fields) > 3 else ""
+        out.append((name, mountpoint, size_bytes))
 
     out.sort(key=lambda item: split_device_index(item[0]))
     return out
@@ -918,12 +929,25 @@ def validate_and_select_partitions(
                 strict_host_key_checking,
                 logger,
             )
-            all_parts = [name for name, _ in partitions]
-            unmounted = [name for name, mountpoint in partitions if not mountpoint]
+            all_parts = [name for name, _, _ in partitions]
+
+            def is_viable_target(mountpoint: str, size_bytes: int) -> bool:
+                if size_bytes < 32 * 1024 * 1024:
+                    return False
+                if not mountpoint:
+                    return True
+                return mountpoint.startswith("/mnt/")
+
+            viable = [
+                (name, size_bytes)
+                for name, mountpoint, size_bytes in partitions
+                if is_viable_target(mountpoint, size_bytes)
+            ]
+            viable.sort(key=lambda item: (item[1], split_device_index(item[0])[1]))
 
             target_parts = []
             if expected > 0:
-                source = unmounted if len(unmounted) >= expected else all_parts
+                source = [name for name, _ in viable] if len(viable) >= expected else []
                 target_parts = source[-expected:] if len(source) >= expected else []
 
             status = "ok" if expected == 0 or len(target_parts) == expected else "insufficient"
@@ -1132,6 +1156,26 @@ def build_mount_cmd(device: str, mount_point: str) -> str:
     )
 
 
+def build_server_target_cmd(device: str, mount_point: str, mkfs_cmd: str = "") -> str:
+    quoted_device = shlex.quote(device)
+    quoted_mount = shlex.quote(mount_point)
+    mkfs_prefix = f"{mkfs_cmd}; " if mkfs_cmd else ""
+    return (
+        f"mkdir -p {quoted_mount}; "
+        f'current="$(findmnt -rn -o SOURCE --target {quoted_mount} || true)"; '
+        f'if [ "$current" = "{quoted_device}" ]; then '
+        f'  echo "already mounted: {device} -> {mount_point}"; '
+        f"  exit 0; "
+        f"fi; "
+        f'if [ -n "$current" ]; then '
+        f'  echo "mount point {mount_point} already uses $current" >&2; '
+        f"  exit 1; "
+        f"fi; "
+        f"{mkfs_prefix}"
+        f"mount -t lustre {quoted_device} {quoted_mount}"
+    )
+
+
 def build_busy_unmount_cmd(mount_point: str) -> str:
     return (
         f"MP={shlex.quote(mount_point)}; "
@@ -1205,15 +1249,15 @@ def run_remote_step_or_fail(
         )
 
 
-def run_parallel_remote_jobs_or_fail(
+def run_parallel_remote_jobs(
     jobs: List[Tuple[str, Machine, str]],
     timeout_seconds: int,
     strict_host_key_checking: bool,
     logger: logging.Logger,
     phase_label: str,
-) -> None:
+) -> List[str]:
     if not jobs:
-        return
+        return []
 
     max_workers = max(1, min(len(jobs), 32))
     logger.info(
@@ -1252,6 +1296,23 @@ def run_parallel_remote_jobs_or_fail(
             else:
                 logger.info("    * %s: ok", job_name)
 
+    return failures
+
+
+def run_parallel_remote_jobs_or_fail(
+    jobs: List[Tuple[str, Machine, str]],
+    timeout_seconds: int,
+    strict_host_key_checking: bool,
+    logger: logging.Logger,
+    phase_label: str,
+) -> None:
+    failures = run_parallel_remote_jobs(
+        jobs,
+        timeout_seconds,
+        strict_host_key_checking,
+        logger,
+        phase_label,
+    )
     if failures:
         raise WorkflowError(
             f"{phase_label} failed for {len(failures)} job(s): " + " | ".join(failures)
@@ -1421,6 +1482,7 @@ def execute_mount_plan(
     timeout_seconds: int,
     strict_host_key_checking: bool,
     verify_client_lfs_df: bool,
+    allow_degraded_ost_mounts: bool,
     logger: logging.Logger,
     client_report_path: Path,
 ) -> None:
@@ -1446,6 +1508,7 @@ def execute_mount_plan(
     mgt_item = mgt_items[0]
     mgt_machine = machines_by_id[mgt_item["machine_id"]]
 
+    mgt_mkfs = ""
     if format_targets:
         mgt_mkfs = build_mkfs_cmd(
             mgt_item["role"],
@@ -1454,31 +1517,11 @@ def execute_mount_plan(
             fs_name,
             mgs_nid,
         )
-        run_remote_step_or_fail(
-            mgt_machine,
-            f"mkfs MGS/MGT index={mgt_item['index']} device={mgt_item['device']}",
-            mgt_mkfs,
-            max(timeout_seconds, 240),
-            strict_host_key_checking,
-            logger,
-        )
 
-        for item in mdt_items:
-            machine = machines_by_id[item["machine_id"]]
-            mdt_mkfs = build_mkfs_cmd(item["role"], item["index"], item["device"], fs_name, mgs_nid)
-            run_remote_step_or_fail(
-                machine,
-                f"mkfs MDS/MDT index={item['index']} device={item['device']}",
-                mdt_mkfs,
-                max(timeout_seconds, 240),
-                strict_host_key_checking,
-                logger,
-            )
-
-    mgt_mount = build_mount_cmd(mgt_item["device"], mgt_item["mount_point"])
+    mgt_mount = build_server_target_cmd(mgt_item["device"], mgt_item["mount_point"], mgt_mkfs)
     run_remote_step_or_fail(
         mgt_machine,
-        f"mount MGT index={mgt_item['index']} at {mgt_item['mount_point']}",
+        f"ensure MGT index={mgt_item['index']} at {mgt_item['mount_point']}",
         mgt_mount,
         max(timeout_seconds, 240),
         strict_host_key_checking,
@@ -1487,10 +1530,13 @@ def execute_mount_plan(
 
     for item in mdt_items:
         machine = machines_by_id[item["machine_id"]]
-        mdt_mount = build_mount_cmd(item["device"], item["mount_point"])
+        mdt_mkfs = ""
+        if format_targets:
+            mdt_mkfs = build_mkfs_cmd(item["role"], item["index"], item["device"], fs_name, mgs_nid)
+        mdt_mount = build_server_target_cmd(item["device"], item["mount_point"], mdt_mkfs)
         run_remote_step_or_fail(
             machine,
-            f"mount MDT index={item['index']} at {item['mount_point']}",
+            f"ensure MDT index={item['index']} at {item['mount_point']}",
             mdt_mount,
             max(timeout_seconds, 240),
             strict_host_key_checking,
@@ -1500,22 +1546,41 @@ def execute_mount_plan(
     ost_jobs: List[Tuple[str, Machine, str]] = []
     for item in ost_items:
         machine = machines_by_id[item["machine_id"]]
-        cmd = build_mount_cmd(item["device"], item["mount_point"])
+        mkfs_cmd = ""
         if format_targets:
-            cmd = (
-                f"{build_mkfs_cmd(item['role'], item['index'], item['device'], fs_name, mgs_nid)}; "
-                f"{cmd}"
-            )
+            mkfs_cmd = build_mkfs_cmd(item["role"], item["index"], item["device"], fs_name, mgs_nid)
+        cmd = build_server_target_cmd(item["device"], item["mount_point"], mkfs_cmd)
         job_name = f"ost index={item['index']} machine={item['machine_id']}"
         ost_jobs.append((job_name, machine, cmd))
 
-    run_parallel_remote_jobs_or_fail(
-        ost_jobs,
-        max(timeout_seconds, 240),
-        strict_host_key_checking,
-        logger,
-        "OST mkfs+mount" if format_targets else "OST mounts",
-    )
+    ost_phase_label = "OST mkfs+mount" if format_targets else "OST mounts"
+    if allow_degraded_ost_mounts:
+        ost_failures = run_parallel_remote_jobs(
+            ost_jobs,
+            max(timeout_seconds, 240),
+            strict_host_key_checking,
+            logger,
+            ost_phase_label,
+        )
+        if len(ost_failures) == len(ost_jobs):
+            raise WorkflowError(
+                f"{ost_phase_label} failed for all {len(ost_failures)} job(s): "
+                + " | ".join(ost_failures)
+            )
+        if ost_failures:
+            logger.warning(
+                "Continuing with degraded OST set after %d failure(s): %s",
+                len(ost_failures),
+                " | ".join(ost_failures),
+            )
+    else:
+        run_parallel_remote_jobs_or_fail(
+            ost_jobs,
+            max(timeout_seconds, 240),
+            strict_host_key_checking,
+            logger,
+            ost_phase_label,
+        )
 
     client_jobs: List[Tuple[str, Machine, str]] = []
     for client_id in client_ids:
@@ -1791,6 +1856,10 @@ def run_workflow(orchestrator_dir: Path) -> int:
     execute_mount = to_bool(values.get("execute_mount", "no"), default=False)
     mount_operation = normalize_mount_operation(values.get("mount_operation", "format_and_mount"))
     verify_client_lfs_df = to_bool(values.get("verify_client_lfs_df", "yes"), default=True)
+    allow_degraded_ost_mounts = to_bool(
+        values.get("allow_degraded_ost_mounts", "no"),
+        default=False,
+    )
     client_lfs_df_report = orchestrator_dir / "client_lfs_df_report.txt"
 
     if execute_mount:
@@ -1819,6 +1888,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
                 timeout_seconds,
                 strict_host_key_checking,
                 verify_client_lfs_df,
+                allow_degraded_ost_mounts,
                 logger,
                 client_lfs_df_report,
             )
@@ -1844,6 +1914,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
                 timeout_seconds,
                 strict_host_key_checking,
                 verify_client_lfs_df,
+                allow_degraded_ost_mounts,
                 logger,
                 client_lfs_df_report,
             )
@@ -1869,6 +1940,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
                 timeout_seconds,
                 strict_host_key_checking,
                 verify_client_lfs_df,
+                allow_degraded_ost_mounts,
                 logger,
                 client_lfs_df_report,
             )

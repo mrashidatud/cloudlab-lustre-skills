@@ -92,6 +92,7 @@ Enable via `lustre_inputs.csv`:
 - `optional_run_darshan_setup=yes`
 - `optional_run_globus_setup=yes`
 - `optional_generate_software_inventory=yes`
+- `allow_degraded_ost_mounts=yes` to continue with healthy OSTs when a subset of OST servers is down
 
 When `optional_run_globus_setup=yes`:
 - `filesystem_name` is passed automatically to `setup_globus_personal.sh`.

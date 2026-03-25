@@ -31,6 +31,7 @@ Important inputs:
 - `run_partitioning`: Controls whether the script performs destructive partition creation on server disks.
   - `no`: Discovery/planning only. No partition table changes.
   - `yes`: Apply partition logic remotely, optionally reboot, then validate.
+- `allow_degraded_ost_mounts`: If `yes`, continue after partial OST mount failures as long as at least one OST succeeds. This preserves the planned OST indices but leaves failed OSTs offline until they are repaired and mounted later.
 
 ## 2) `machine_ssh_map.csv`
 
