@@ -15,8 +15,8 @@ path,package-managers,miniconda3,present,/custom-install/package-managers/minico
 path,package-managers,spack,present,/custom-install/package-managers/spack,dir
 path,scheduler,slurm-24.05.3 source,present,/custom-install/scheduler/slurm-24.05.3,dir
 path,scripts,setup scripts root,present,/custom-install/scripts,dir
-path,io-profilers,darshan-runtime current,missing,/mnt/hasanfs/darshan-3.4.7/darshan-runtime/install/lib/libdarshan.so,none
-path,io-profilers,darshan-util current,missing,/mnt/hasanfs/darshan-3.4.7/darshan-util/install/bin/darshan-parser,none
+path,io-profilers,darshan-runtime current,present,/mnt/hasanfs/darshan-3.5.0/darshan-runtime/install/lib/libdarshan.so,file
+path,io-profilers,darshan-util current,present,/mnt/hasanfs/darshan-3.5.0/darshan-util/install/bin/darshan-parser,file
 binary,cli,python3,present,/custom-install/package-managers/miniconda3/envs/ml_test_env/bin/python3,Python 3.10.14
 binary,cli,pip3,present,/custom-install/package-managers/miniconda3/envs/ml_test_env/bin/pip3,pip 24.2 from /custom-install/package-managers/miniconda3/envs/ml_test_env/lib/python3.10/site-packages/pip (python 3.10)
 binary,cli,gcc,present,/opt/rh/gcc-toolset-13/root/usr/bin/gcc,gcc (GCC) 13.2.1 20231205 (Red Hat 13.2.1-6)
@@ -33,8 +33,8 @@ binary,cli,adios2-config,present,/custom-install/hpc-tools/ADIOS2/install/bin/ad
 binary,cli,nf-config,missing,,
 binary,cli,sbatch,missing,,
 binary,cli,srun,missing,,
-env,environment,PATH,set,/custom-install/benchmarks/h5bench/build:/custom-install/hpc-tools/ADIOS2/install/bin:/custom-install/hpc-tools/hdf5-1.14.4-3/install/bin:/custom-install/hpc-tools/pnetcdf-1.13.0/install/bin:/mnt/hasanfs/darshan-3.4.7/darshan-util/install/bin:/mnt/hasanfs/darshan-3.4.7/darshan-runtime/install/bin:/custom-install/hpc-tools/mpich-4.3.0/install/bin:/custom-install/package-managers/spack/bin:/opt/rh/gcc-toolset-13/root/usr/bin:/custom-install/package-managers/miniconda3/envs/ml_test_env/bin:/custom-install/package-managers/miniconda3/condabin:/usr/share/Modules/bin:/usr/local/sbin:/sbin:/bin:/usr/sbin:/usr/bin::/root/bin,
-env,environment,LD_LIBRARY_PATH,set,/custom-install/benchmarks/h5bench/build/lib:/custom-install/hpc-tools/ADIOS2/install/lib:/custom-install/scheduler/slurm-24.05.3/install/lib:/custom-install/hpc-tools/vol-async/install/lib:/custom-install/hpc-tools/hdf5-1.14.4-3/install/lib:/custom-install/hpc-tools/vol-async/argobots/install/lib:/custom-install/hpc-tools/pnetcdf-1.13.0/install/lib:/mnt/hasanfs/darshan-3.4.7/darshan-util/install/lib:/mnt/hasanfs/darshan-3.4.7/darshan-runtime/install/lib:/custom-install/hpc-tools/mpich-4.3.0/install/lib:/opt/rh/gcc-toolset-13/root/usr/lib64:/opt/rh/gcc-toolset-13/root/usr/lib:,
+env,environment,PATH,set,/custom-install/benchmarks/h5bench/build:/custom-install/hpc-tools/ADIOS2/install/bin:/custom-install/hpc-tools/hdf5-1.14.4-3/install/bin:/custom-install/hpc-tools/pnetcdf-1.13.0/install/bin:/mnt/hasanfs/darshan-3.5.0/darshan-util/install/bin:/mnt/hasanfs/darshan-3.5.0/darshan-runtime/install/bin:/custom-install/hpc-tools/mpich-4.3.0/install/bin:/custom-install/package-managers/spack/bin:/opt/rh/gcc-toolset-13/root/usr/bin:/custom-install/package-managers/miniconda3/envs/ml_test_env/bin:/custom-install/package-managers/miniconda3/condabin:/usr/share/Modules/bin:/usr/local/sbin:/sbin:/bin:/usr/sbin:/usr/bin::/root/bin,
+env,environment,LD_LIBRARY_PATH,set,/custom-install/benchmarks/h5bench/build/lib:/custom-install/hpc-tools/ADIOS2/install/lib:/custom-install/scheduler/slurm-24.05.3/install/lib:/custom-install/hpc-tools/vol-async/install/lib:/custom-install/hpc-tools/hdf5-1.14.4-3/install/lib:/custom-install/hpc-tools/vol-async/argobots/install/lib:/custom-install/hpc-tools/pnetcdf-1.13.0/install/lib:/mnt/hasanfs/darshan-3.5.0/darshan-util/install/lib:/mnt/hasanfs/darshan-3.5.0/darshan-runtime/install/lib:/custom-install/hpc-tools/mpich-4.3.0/install/lib:/opt/rh/gcc-toolset-13/root/usr/lib64:/opt/rh/gcc-toolset-13/root/usr/lib:,
 env,environment,PYTHONPATH,set,/custom-install/hpc-tools/ADIOS2/install/lib/python3.10/site-packages:,
 env,environment,SPACK_ROOT,set,/custom-install/package-managers/spack,
 env,environment,CONDA_PREFIX,set,/custom-install/package-managers/miniconda3/envs/ml_test_env,

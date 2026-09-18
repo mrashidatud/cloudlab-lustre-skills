@@ -1,35 +1,35 @@
 id,disk,expected_lustre_partitions,detected_partitions,selected_partitions,status
-server0,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server0,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server1,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server1,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server10,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server10,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server11,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server11,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server12,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server12,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server13,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server13,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server14,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server14,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server15,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server15,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server16,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server16,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server2,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server2,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server3,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server3,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server4,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server4,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server5,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server5,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server6,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server6,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server7,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server7,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server8,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server8,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
-server9,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p5,/dev/nvme0n1p2,ok
-server9,/dev/nvme1n1,1,/dev/nvme1n1p1 /dev/nvme1n1p5,/dev/nvme1n1p1,ok
+server0,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server0,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server1,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server1,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server10,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server10,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server11,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server11,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server12,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server12,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server13,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server13,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server14,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server14,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server15,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server15,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server16,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server16,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server2,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server2,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server3,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server3,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server4,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server4,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server5,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server5,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server6,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server6,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server7,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server7,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server8,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server8,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok
+server9,/dev/nvme0n1,1,/dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1p3 /dev/nvme0n1p4,/dev/nvme0n1p4,ok
+server9,/dev/nvme1n1,1,/dev/nvme1n1p1,/dev/nvme1n1p1,ok

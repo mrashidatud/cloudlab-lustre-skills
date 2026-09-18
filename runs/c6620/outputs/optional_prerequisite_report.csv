@@ -1,0 +1,14 @@
+machine_id,component,status,detail
+node0,mpich,ok,Warning: Permanently added 'er104.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+node1,mpich,ok,Warning: Permanently added 'er111.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+node2,mpich,ok,Warning: Permanently added 'er116.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+node3,mpich,ok,Warning: Permanently added 'er085.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+node4,mpich,ok,Warning: Permanently added 'er074.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+node5,mpich,ok,Warning: Permanently added 'er112.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+node6,mpich,ok,Warning: Permanently added 'er114.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+node7,mpich,ok,Warning: Permanently added 'er103.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+node8,mpich,ok,Warning: Permanently added 'er080.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+node9,mpich,ok,Warning: Permanently added 'er073.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+node0,darshan,ok,Warning: Permanently added 'er104.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+node0,globus,ok,Warning: Permanently added 'er104.utah.cloudlab.us' (ECDSA) to the list of known hosts.
+node0,software_inventory,ok,Warning: Permanently added 'er104.utah.cloudlab.us' (ECDSA) to the list of known hosts.

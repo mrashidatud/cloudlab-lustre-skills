@@ -1,11 +1,11 @@
 # Software Inventory Probe (node0)
 
-- Probe timestamp: 2026-03-05 03:43:53 
-- Hostname: er111.utah.cloudlab.us
+- Probe timestamp: 2026-09-17 15:10:45 
+- Hostname: er104.utah.cloudlab.us
 - OS: CentOS Stream release 8
 - Kernel: 4.18.0-553.5.1.el8.x86_64
 - Lustre module version: 2.15.5
-- Probe log: `/Users/user/dirlab/repos/hpc-io-stack-tuning/cloudlab_executions/utilities/c6620/lustre_setup_logs/software_probe_node0_20260305_034336.log`
+- Probe log: `/Users/mdhasanur.rashid/repos/cloudlab-lustre-skills/runs/c6620/logs/software_probe_node0_20260917_151017.log`
 
 ## /custom-install Top-Level Layout
 
@@ -16,6 +16,7 @@
 - `package-managers`
 - `scheduler`
 - `scripts`
+- `software`
 
 ## Expected Paths (Draft-Aligned + Current Runtime)
 
@@ -37,8 +38,8 @@
 | package-managers | spack | present | `/custom-install/package-managers/spack` | dir |
 | scheduler | slurm-24.05.3 source | present | `/custom-install/scheduler/slurm-24.05.3` | dir |
 | scripts | setup scripts root | present | `/custom-install/scripts` | dir |
-| io-profilers | darshan-runtime current | missing | `/mnt/hasanfs/darshan-3.4.7/darshan-runtime/install/lib/libdarshan.so` | none |
-| io-profilers | darshan-util current | missing | `/mnt/hasanfs/darshan-3.4.7/darshan-util/install/bin/darshan-parser` | none |
+| io-profilers | darshan-runtime current | present | `/mnt/hasanfs/darshan-3.5.0/darshan-runtime/install/lib/libdarshan.so` | file |
+| io-profilers | darshan-util current | present | `/mnt/hasanfs/darshan-3.5.0/darshan-util/install/bin/darshan-parser` | file |
 
 ## Binary Availability
 
@@ -65,8 +66,8 @@
 
 | Category | Item | Status | Path/Value | Detail |
 | --- | --- | --- | --- | --- |
-| environment | PATH | set | `/custom-install/benchmarks/h5bench/build:/custom-install/hpc-tools/ADIOS2/install/bin:/custom-install/hpc-tools/hdf5-1.14.4-3/install/bin:/custom-install/hpc-tools/pnetcdf-1.13.0/install/bin:/mnt/hasanfs/darshan-3.4.7/darshan-util/install/bin:/mnt/hasanfs/darshan-3.4.7/darshan-runtime/install/bin:/custom-install/hpc-tools/mpich-4.3.0/install/bin:/custom-install/package-managers/spack/bin:/opt/rh/gcc-toolset-13/root/usr/bin:/custom-install/package-managers/miniconda3/envs/ml_test_env/bin:/custom-install/package-managers/miniconda3/condabin:/usr/share/Modules/bin:/usr/local/sbin:/sbin:/bin:/usr/sbin:/usr/bin::/root/bin` |  |
-| environment | LD_LIBRARY_PATH | set | `/custom-install/benchmarks/h5bench/build/lib:/custom-install/hpc-tools/ADIOS2/install/lib:/custom-install/scheduler/slurm-24.05.3/install/lib:/custom-install/hpc-tools/vol-async/install/lib:/custom-install/hpc-tools/hdf5-1.14.4-3/install/lib:/custom-install/hpc-tools/vol-async/argobots/install/lib:/custom-install/hpc-tools/pnetcdf-1.13.0/install/lib:/mnt/hasanfs/darshan-3.4.7/darshan-util/install/lib:/mnt/hasanfs/darshan-3.4.7/darshan-runtime/install/lib:/custom-install/hpc-tools/mpich-4.3.0/install/lib:/opt/rh/gcc-toolset-13/root/usr/lib64:/opt/rh/gcc-toolset-13/root/usr/lib:` |  |
+| environment | PATH | set | `/custom-install/benchmarks/h5bench/build:/custom-install/hpc-tools/ADIOS2/install/bin:/custom-install/hpc-tools/hdf5-1.14.4-3/install/bin:/custom-install/hpc-tools/pnetcdf-1.13.0/install/bin:/mnt/hasanfs/darshan-3.5.0/darshan-util/install/bin:/mnt/hasanfs/darshan-3.5.0/darshan-runtime/install/bin:/custom-install/hpc-tools/mpich-4.3.0/install/bin:/custom-install/package-managers/spack/bin:/opt/rh/gcc-toolset-13/root/usr/bin:/custom-install/package-managers/miniconda3/envs/ml_test_env/bin:/custom-install/package-managers/miniconda3/condabin:/usr/share/Modules/bin:/usr/local/sbin:/sbin:/bin:/usr/sbin:/usr/bin::/root/bin` |  |
+| environment | LD_LIBRARY_PATH | set | `/custom-install/benchmarks/h5bench/build/lib:/custom-install/hpc-tools/ADIOS2/install/lib:/custom-install/scheduler/slurm-24.05.3/install/lib:/custom-install/hpc-tools/vol-async/install/lib:/custom-install/hpc-tools/hdf5-1.14.4-3/install/lib:/custom-install/hpc-tools/vol-async/argobots/install/lib:/custom-install/hpc-tools/pnetcdf-1.13.0/install/lib:/mnt/hasanfs/darshan-3.5.0/darshan-util/install/lib:/mnt/hasanfs/darshan-3.5.0/darshan-runtime/install/lib:/custom-install/hpc-tools/mpich-4.3.0/install/lib:/opt/rh/gcc-toolset-13/root/usr/lib64:/opt/rh/gcc-toolset-13/root/usr/lib:` |  |
 | environment | PYTHONPATH | set | `/custom-install/hpc-tools/ADIOS2/install/lib/python3.10/site-packages:` |  |
 | environment | SPACK_ROOT | set | `/custom-install/package-managers/spack` |  |
 | environment | CONDA_PREFIX | set | `/custom-install/package-managers/miniconda3/envs/ml_test_env` |  |
@@ -93,5 +94,5 @@
 
 ## Notes
 
-- Darshan runtime under `/mnt/<fs>/darshan-3.4.7` is missing on this probe target; rerun Darshan setup if profiling tools are expected.
+- Darshan source 3.4.5 exists in `/custom-install/io-profilers`, while the active runtime is under the shared filesystem.
 - Missing binaries in active environment: h5cc, nf-config, sbatch, srun
