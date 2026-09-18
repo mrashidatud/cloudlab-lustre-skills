@@ -141,7 +141,7 @@ def run_remote_as_root(
 
 
 def setup_logger(orchestrator_dir: Path, machine_id: str) -> Tuple[logging.Logger, Path]:
-    log_dir = orchestrator_dir / "lustre_setup_logs"
+    log_dir = orchestrator_dir / "logs"
     log_dir.mkdir(parents=True, exist_ok=True)
     ts = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
     log_path = log_dir / f"software_probe_{machine_id}_{ts}.log"
@@ -185,21 +185,21 @@ def load_machine_map(map_path: Path) -> Dict[str, Machine]:
     return machines
 
 
-def load_filesystem_name(orchestrator_dir: Path) -> str:
-    inputs_path = orchestrator_dir / "lustre_inputs.csv"
+def load_input_value(orchestrator_dir: Path, input_key: str, fallback: str) -> str:
+    inputs_path = orchestrator_dir / "inputs" / "lustre_inputs.csv"
     if not inputs_path.exists():
-        return "hasanfs"
+        return fallback
 
     with inputs_path.open("r", newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         for row in reader:
             key = (row.get("input_key") or "").strip()
-            if key != "filesystem_name":
+            if key != input_key:
                 continue
             actual_val = (row.get("actual_input") or "").strip()
             default_val = (row.get("default_value") or "").strip()
-            return actual_val or default_val or "hasanfs"
-    return "hasanfs"
+            return actual_val or default_val or fallback
+    return fallback
 
 
 def parse_key_value_lines(text: str) -> Dict[str, str]:
@@ -248,6 +248,7 @@ def probe_top_level_layout(
 def probe_expected_paths(
     machine: Machine,
     fs_name: str,
+    darshan_version: str,
     timeout_seconds: int,
     strict_host_key_checking: bool,
     logger: logging.Logger,
@@ -258,14 +259,14 @@ def probe_expected_paths(
         (
             "io-profilers",
             "darshan-runtime current",
-            f"/mnt/{fs_name}/darshan-3.4.7/darshan-runtime/install/lib/libdarshan.so",
+            f"/mnt/{fs_name}/darshan-{darshan_version}/darshan-runtime/install/lib/libdarshan.so",
         )
     )
     checks.append(
         (
             "io-profilers",
             "darshan-util current",
-            f"/mnt/{fs_name}/darshan-3.4.7/darshan-util/install/bin/darshan-parser",
+            f"/mnt/{fs_name}/darshan-{darshan_version}/darshan-util/install/bin/darshan-parser",
         )
     )
 
@@ -488,11 +489,11 @@ def write_inventory_markdown(
     )
     if darshan_runtime and darshan_345:
         notes.append(
-            "Darshan source 3.4.5 exists in `/custom-install/io-profilers`, while active runtime is under shared filesystem `/mnt/<fs>/darshan-3.4.7`."
+            "Darshan source 3.4.5 exists in `/custom-install/io-profilers`, while the active runtime is under the shared filesystem."
         )
     if darshan_runtime_missing:
         notes.append(
-            "Darshan runtime under `/mnt/<fs>/darshan-3.4.7` is missing on this probe target; rerun Darshan setup if profiling tools are expected."
+            f"Darshan runtime at `{darshan_runtime_missing['path_or_value']}` is missing on this probe target; rerun Darshan setup if profiling tools are expected."
         )
 
     missing_bins = [r["item"] for r in rows if r["section"] == "binary" and r["status"] != "present"]
@@ -511,7 +512,11 @@ def write_inventory_markdown(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Probe software stack from one CloudLab machine")
-    parser.add_argument("--orchestrator-dir", required=True, help="Directory containing machine_ssh_map.csv")
+    parser.add_argument(
+        "--orchestrator-dir",
+        required=True,
+        help="Run root containing inputs/, outputs/, and logs/",
+    )
     parser.add_argument(
         "--machine-id",
         default="node0",
@@ -534,7 +539,9 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     orchestrator_dir = Path(args.orchestrator_dir).expanduser().resolve()
-    map_path = orchestrator_dir / "machine_ssh_map.csv"
+    map_path = orchestrator_dir / "inputs" / "machine_ssh_map.csv"
+    output_dir = orchestrator_dir / "outputs"
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     try:
         machines = load_machine_map(map_path)
@@ -544,12 +551,14 @@ def main() -> int:
                 f"Available: {', '.join(sorted(machines.keys()))}"
             )
         machine = machines[args.machine_id]
-        fs_name = load_filesystem_name(orchestrator_dir)
+        fs_name = load_input_value(orchestrator_dir, "filesystem_name", "hasanfs")
+        darshan_version = load_input_value(orchestrator_dir, "darshan_version", "3.5.0")
         logger, log_path = setup_logger(orchestrator_dir, machine.machine_id)
 
         logger.info("Starting software probe for machine_id=%s", machine.machine_id)
         logger.info("orchestrator_dir=%s", orchestrator_dir)
         logger.info("filesystem_name=%s", fs_name)
+        logger.info("darshan_version=%s", darshan_version)
 
         host_info = probe_host_info(
             machine,
@@ -568,6 +577,7 @@ def main() -> int:
             probe_expected_paths(
                 machine,
                 fs_name,
+                darshan_version,
                 args.ssh_timeout_seconds,
                 args.strict_host_key_checking,
                 logger,
@@ -598,8 +608,8 @@ def main() -> int:
             )
         )
 
-        csv_path = orchestrator_dir / f"software_inventory_{machine.machine_id}.csv"
-        md_path = orchestrator_dir / f"software_inventory_{machine.machine_id}.md"
+        csv_path = output_dir / f"software_inventory_{machine.machine_id}.csv"
+        md_path = output_dir / f"software_inventory_{machine.machine_id}.md"
         write_inventory_csv(csv_path, rows)
         write_inventory_markdown(md_path, machine.machine_id, host_info, top_dirs, rows, log_path)
 

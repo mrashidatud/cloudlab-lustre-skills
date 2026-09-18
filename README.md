@@ -35,6 +35,14 @@ python3 skill/lustre-cloudlab-orchestrator/scripts/lustre_cloudlab_setup.py run 
   --orchestrator-dir runs/c6620
 ```
 
+Read-only preflight:
+
+```bash
+python3 skill/lustre-cloudlab-orchestrator/scripts/lustre_cloudlab_setup.py run \
+  --orchestrator-dir runs/c6620 \
+  --preflight-only
+```
+
 Software inventory probe only:
 
 ```bash

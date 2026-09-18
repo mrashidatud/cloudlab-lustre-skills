@@ -17,10 +17,10 @@ if [[ ! -f "${SKILL_SCRIPT}" ]]; then
   exit 1
 fi
 
-if [[ ! -f "${ORCHESTRATOR_DIR}/lustre_inputs.csv" || ! -f "${ORCHESTRATOR_DIR}/machine_ssh_map.csv" ]]; then
+if [[ ! -f "${ORCHESTRATOR_DIR}/inputs/lustre_inputs.csv" || ! -f "${ORCHESTRATOR_DIR}/inputs/machine_ssh_map.csv" ]]; then
   echo "Initializing CSV templates in ${ORCHESTRATOR_DIR}"
   python3 "${SKILL_SCRIPT}" init --orchestrator-dir "${ORCHESTRATOR_DIR}" --prefill-machine-map
-  echo "Populate ${ORCHESTRATOR_DIR}/lustre_inputs.csv (actual_input, including required orchestrator_dir) then rerun."
+  echo "Populate ${ORCHESTRATOR_DIR}/inputs/lustre_inputs.csv (actual_input, including required orchestrator_dir) then rerun."
   exit 0
 fi
 

@@ -27,9 +27,9 @@ Skill-local helper scripts (updated versions):
 ## Workflow
 
 1. Ask which directory will orchestrate Lustre setup.
-2. Initialize CSV templates in that orchestrator directory.
-3. Require the user to set `orchestrator_dir` in `lustre_inputs.csv`.
-4. Require the user to populate machine layout in `machine_ssh_map.csv`.
+2. Initialize the `inputs/`, `outputs/`, and `logs/` directories under that orchestrator directory.
+3. Require the user to set the run-root `orchestrator_dir` in `inputs/lustre_inputs.csv`.
+4. Require the user to populate machine layout in `inputs/machine_ssh_map.csv`.
 5. Run the workflow and review generated reports.
 6. Enable destructive and mount steps only after plan review.
 
@@ -72,10 +72,20 @@ python3 scripts/lustre_cloudlab_setup.py run \
   --orchestrator-dir /path/to/orchestrator
 ```
 
+Read-only preflight (configuration remains unchanged):
+
+```bash
+python3 scripts/lustre_cloudlab_setup.py run \
+  --orchestrator-dir /path/to/orchestrator \
+  --preflight-only
+```
+
 ## CSV Inputs
 
-- `lustre_inputs.csv`: single source of user settings
-- `machine_ssh_map.csv`: `id,ssh_command,machine_type`
+- `inputs/lustre_inputs.csv`: single source of user settings
+- `inputs/machine_ssh_map.csv`: `id,ssh_command,machine_type`
+- `outputs/`: generated plans, validation reports, and inventories
+- `logs/`: timestamped orchestration and probe logs
 
 See [references/csv_schemas.md](references/csv_schemas.md) for schema details and generated artifact explanations.
 See [references/software_stack_knowledge.md](references/software_stack_knowledge.md) for validated software layout/setup knowledge and drift notes.
@@ -85,7 +95,7 @@ See [references/software_stack_knowledge.md](references/software_stack_knowledge
 The workflow can call these skill-local scripts:
 - `scripts/mpich_setup.sh`
 - `scripts/darshan_setup_clients.sh`
-- `scripts/setup_globus_personal.sh` (runs locally; requires local root when enabled)
+- `scripts/setup_globus_personal.sh` (streamed to `node0` and run there as remote root)
 
 Enable via `lustre_inputs.csv`:
 - `optional_run_mpich_setup=yes`
@@ -97,6 +107,7 @@ Enable via `lustre_inputs.csv`:
 When `optional_run_globus_setup=yes`:
 - `filesystem_name` is passed automatically to `setup_globus_personal.sh`.
 - owner username is inferred automatically from `machine_ssh_map.csv` SSH commands (prefers `node0` user).
+- the helper is streamed to `node0` over SSH and executed via `sudo -i bash -s`.
 
 Software inventory probe (standalone):
 

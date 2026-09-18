@@ -5,7 +5,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MAP_FILE="${1:-${SCRIPT_DIR}/machine_ssh_map.csv}"
 FS_NAME="${2:-hasanfs}"
-DARSHAN_VERSION="${3:-3.4.7}"
+DARSHAN_VERSION="${3:-3.5.0}"
 
 if [[ ! -f "${MAP_FILE}" ]]; then
   echo "ERROR: CSV file not found: ${MAP_FILE}" >&2
@@ -93,8 +93,18 @@ if [[ ! -f "\${RUNTIME_SCRIPT}" || ! -f "\${UTIL_SCRIPT}" ]]; then
   exit 1
 fi
 
-if ! grep -q "${DARSHAN_VERSION}" "\${RUNTIME_SCRIPT}" "\${UTIL_SCRIPT}"; then
-  echo "ERROR: requested Darshan version ${DARSHAN_VERSION} not present in setup scripts." >&2
+DARSHAN_SOURCE_DIR="darshan-${DARSHAN_VERSION}"
+
+# Retarget the image-provided setup scripts. A Git clone is required because
+# APMPI is a submodule and is not included in release tarballs.
+sed -Ei 's|^DARSHAN_VERSION=.*|DARSHAN_VERSION="darshan-${DARSHAN_VERSION}"|' \
+  "\${RUNTIME_SCRIPT}" "\${UTIL_SCRIPT}"
+sed -Ei 's|^wget .*|if [[ ! -d "darshan-${DARSHAN_VERSION}/.git" ]]; then git clone --branch "${DARSHAN_VERSION}" --depth 1 --recurse-submodules --shallow-submodules https://github.com/darshan-hpc/darshan.git "darshan-${DARSHAN_VERSION}"; fi|' \
+  "\${RUNTIME_SCRIPT}"
+sed -i '/^tar -xvzf /d' "\${RUNTIME_SCRIPT}"
+
+if ! grep -q 'DARSHAN_VERSION="darshan-${DARSHAN_VERSION}"' "\${RUNTIME_SCRIPT}" "\${UTIL_SCRIPT}"; then
+  echo "ERROR: failed to retarget Darshan setup scripts to ${DARSHAN_VERSION}." >&2
   exit 1
 fi
 
@@ -139,7 +149,7 @@ fi
 
 BASHRC_UPDATE_CMD=$(cat <<EOF
 if [[ -f /root/.bashrc ]]; then
-  sed -Ei 's/3\\.4\\.[0-9]+/${DARSHAN_VERSION}/g' /root/.bashrc
+  sed -Ei 's/3\\.[0-9]+\\.[0-9]+/${DARSHAN_VERSION}/g' /root/.bashrc
   grep -q '${DARSHAN_VERSION}' /root/.bashrc || echo '# darshan version ${DARSHAN_VERSION}' >> /root/.bashrc
 else
   echo '/root/.bashrc not found; skipping.'

@@ -88,11 +88,11 @@ python3 scripts/software_inventory_probe.py \
   --machine-id node0
 ```
 
-Outputs in orchestrator directory:
+Outputs under the orchestrator run root:
 
-- `software_inventory_<machine_id>.md`
-- `software_inventory_<machine_id>.csv`
-- `lustre_setup_logs/software_probe_<machine_id>_<timestamp>.log`
+- `outputs/software_inventory_<machine_id>.md`
+- `outputs/software_inventory_<machine_id>.csv`
+- `logs/software_probe_<machine_id>_<timestamp>.log`
 
 You can also run this probe as an optional step in the main workflow using:
 

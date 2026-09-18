@@ -141,6 +141,20 @@ INPUT_SCHEMA_ROWS = [
         "actual_input": "",
     },
     {
+        "input_key": "server_ssh_gateway_id",
+        "what_is_user_inputting": "Optional reachable machine used to execute SSH to serverX over the private network",
+        "sample_value_range_or_example": "node0 or empty for direct server SSH",
+        "default_value": "",
+        "actual_input": "",
+    },
+    {
+        "input_key": "max_parallel_server_jobs",
+        "what_is_user_inputting": "Maximum concurrent server jobs; keep at or below 8 when using one SSH gateway",
+        "sample_value_range_or_example": "1..32",
+        "default_value": "8",
+        "actual_input": "",
+    },
+    {
         "input_key": "optional_run_mpich_setup",
         "what_is_user_inputting": "Run optional MPICH post-setup script",
         "sample_value_range_or_example": "yes/no",
@@ -156,7 +170,7 @@ INPUT_SCHEMA_ROWS = [
     },
     {
         "input_key": "optional_run_globus_setup",
-        "what_is_user_inputting": "Run optional local Globus Connect Personal setup helper script (requires local root)",
+        "what_is_user_inputting": "Run optional Globus Connect Personal setup on node0 as remote root",
         "sample_value_range_or_example": "yes/no",
         "default_value": "no",
         "actual_input": "",
@@ -164,8 +178,8 @@ INPUT_SCHEMA_ROWS = [
     {
         "input_key": "darshan_version",
         "what_is_user_inputting": "Darshan version for optional setup",
-        "sample_value_range_or_example": "3.4.7",
-        "default_value": "3.4.7",
+        "sample_value_range_or_example": "3.5.0",
+        "default_value": "3.5.0",
         "actual_input": "",
     },
     {
@@ -209,6 +223,23 @@ class CmdResult:
     cmd_display: str
 
 
+@dataclass(frozen=True)
+class OrchestratorPaths:
+    root: Path
+    inputs: Path
+    outputs: Path
+    logs: Path
+
+    @classmethod
+    def from_root(cls, root: Path) -> "OrchestratorPaths":
+        return cls(
+            root=root,
+            inputs=root / "inputs",
+            outputs=root / "outputs",
+            logs=root / "logs",
+        )
+
+
 class WorkflowError(RuntimeError):
     pass
 
@@ -241,8 +272,9 @@ def write_csv(path: Path, columns: List[str], rows: List[Dict[str, str]]) -> Non
 
 
 def init_templates(orchestrator_dir: Path, prefill_machine_map: bool, force: bool) -> None:
-    inputs_path = orchestrator_dir / "lustre_inputs.csv"
-    map_path = orchestrator_dir / "machine_ssh_map.csv"
+    paths = OrchestratorPaths.from_root(orchestrator_dir)
+    inputs_path = paths.inputs / "lustre_inputs.csv"
+    map_path = paths.inputs / "machine_ssh_map.csv"
 
     if inputs_path.exists() and not force:
         raise WorkflowError(f"Refusing to overwrite existing file: {inputs_path}")
@@ -268,7 +300,8 @@ def init_templates(orchestrator_dir: Path, prefill_machine_map: bool, force: boo
 
     write_csv(map_path, MACHINE_COLUMNS, machine_rows)
 
-    (orchestrator_dir / "lustre_setup_logs").mkdir(parents=True, exist_ok=True)
+    paths.outputs.mkdir(parents=True, exist_ok=True)
+    paths.logs.mkdir(parents=True, exist_ok=True)
 
 
 def load_inputs(inputs_path: Path) -> Dict[str, str]:
@@ -341,8 +374,7 @@ def load_machine_map(map_path: Path) -> List[Machine]:
     return machines
 
 
-def setup_logger(orchestrator_dir: Path) -> Tuple[logging.Logger, Path]:
-    log_dir = orchestrator_dir / "lustre_setup_logs"
+def setup_logger(log_dir: Path) -> Tuple[logging.Logger, Path]:
     log_dir.mkdir(parents=True, exist_ok=True)
     ts = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
     log_path = log_dir / f"lustre_setup_{ts}.log"
@@ -423,6 +455,87 @@ def run_remote_as_root(
     ssh_parts = normalize_ssh_parts(machine.ssh_command, timeout_seconds, strict_host_key_checking)
     cmd = [*ssh_parts, "sudo", "-i", "bash", "-s"]
     return run_cmd(cmd, timeout_seconds, logger, input_text=payload)
+
+
+def run_local_script_remote_as_root(
+    machine: Machine,
+    script_path: Path,
+    script_args: List[str],
+    timeout_seconds: int,
+    strict_host_key_checking: bool,
+    logger: logging.Logger,
+) -> CmdResult:
+    if not script_path.is_file():
+        raise WorkflowError(f"Remote helper script not found: {script_path}")
+
+    ssh_parts = normalize_ssh_parts(
+        machine.ssh_command,
+        timeout_seconds,
+        strict_host_key_checking,
+    )
+    cmd = [*ssh_parts, "sudo", "-i", "bash", "-s", "--", *script_args]
+    return run_cmd(
+        cmd,
+        max(timeout_seconds, 600),
+        logger,
+        input_text=script_path.read_text(encoding="utf-8"),
+    )
+
+
+def route_servers_via_gateway(
+    machines: List[Machine],
+    gateway_id: str,
+    timeout_seconds: int,
+    strict_host_key_checking: bool,
+    logger: logging.Logger,
+) -> List[Machine]:
+    gateway_id = (gateway_id or "").strip()
+    if not gateway_id:
+        return machines
+
+    gateway = next((machine for machine in machines if machine.machine_id == gateway_id), None)
+    if gateway is None:
+        raise WorkflowError(f"server_ssh_gateway_id is not in machine_ssh_map.csv: {gateway_id}")
+    if gateway.machine_type != "client":
+        raise WorkflowError(
+            "server_ssh_gateway_id must identify a client so server partitioning/reboots do not remove the gateway"
+        )
+
+    gateway_parts = shlex.split(gateway.ssh_command)
+    internal_ssh_options = [
+        "-o",
+        f"ConnectTimeout={timeout_seconds}",
+        "-o",
+        "BatchMode=yes",
+    ]
+    if not strict_host_key_checking:
+        internal_ssh_options.extend(
+            ["-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null"]
+        )
+
+    routed: List[Machine] = []
+    for machine in machines:
+        if machine.machine_type != "server":
+            routed.append(machine)
+            continue
+        nested_parts = [
+            *gateway_parts,
+            "sudo",
+            "-i",
+            "ssh",
+            *internal_ssh_options,
+            machine.machine_id,
+        ]
+        routed.append(
+            Machine(machine.machine_id, shlex.join(nested_parts), machine.machine_type)
+        )
+
+    logger.info(
+        "Routing %d server SSH connection(s) through client gateway %s over the private network",
+        sum(machine.machine_type == "server" for machine in machines),
+        gateway_id,
+    )
+    return routed
 
 
 def csv_rows_from_dicts(keys: List[str], items: List[Dict[str, str]]) -> List[Dict[str, str]]:
@@ -712,68 +825,32 @@ def build_partition_cmd(disk: str, logical_count: int) -> str:
     quoted_disk = shlex.quote(disk)
     return f"""
 DISK={quoted_disk}
-LOGICAL_COUNT={logical_count}
+TARGET_COUNT={logical_count}
 
-TABLE_TYPE=$(parted -m -s "$DISK" print 2>/dev/null | awk -F: 'NR==2 {{print $6}}' || true)
-if [[ -z "$TABLE_TYPE" || "$TABLE_TYPE" == "unknown" ]]; then
-  parted -s "$DISK" mklabel msdos
-  TABLE_TYPE=msdos
-fi
-if [[ "$TABLE_TYPE" != "msdos" ]]; then
-  echo "ERROR: $DISK has partition table '$TABLE_TYPE'. This workflow supports msdos for extended/logical partitioning." >&2
+if lsblk -nr -o TYPE "$DISK" | grep -qx part; then
+  echo "ERROR: refusing to partition non-empty disk $DISK" >&2
   exit 1
 fi
 
-LAST_NUM=$(parted -m -s "$DISK" unit MiB print | awk -F: 'NR>2 && $1 ~ /^[0-9]+$/ {{num=$1}} END {{print num}}')
 START_MIB=1
-if [[ -n "$LAST_NUM" ]]; then
-  START_MIB=$(parted -m -s "$DISK" unit MiB print | awk -F: -v n="$LAST_NUM" '$1==n {{gsub("MiB","",$2); print int($2)}}')
-  parted -s "$DISK" rm "$LAST_NUM"
-fi
-
-DISK_END_MIB=$(parted -m -s "$DISK" unit MiB print | awk -F: 'NR==2 {{gsub("MiB","",$2); print int($2)}}')
-if [[ -z "$DISK_END_MIB" ]]; then
-  echo "ERROR: unable to determine disk end MiB for $DISK" >&2
-  exit 1
-fi
-
-EXT_PART=$(sfdisk -d "$DISK" 2>/dev/null | awk -F: '/^\\/dev\\// && /type=f/ {{print $1; exit}}')
-if [[ -z "$EXT_PART" ]]; then
-  parted -s "$DISK" mkpart extended "${{START_MIB}}MiB" 100%
-  LOGICAL_START=$((START_MIB + 1))
-  if (( LOGICAL_START < 2 )); then
-    LOGICAL_START=2
-  fi
-else
-  EXT_NUM=${{EXT_PART##*p}}
-  EXT_START_MIB=$(parted -m -s "$DISK" unit MiB print | awk -F: -v n="$EXT_NUM" '$1==n {{gsub("MiB","",$2); print int($2)}}')
-  LOGICAL_START=$START_MIB
-  if [[ -n "$EXT_START_MIB" && "$LOGICAL_START" -le "$EXT_START_MIB" ]]; then
-    LOGICAL_START=$((EXT_START_MIB + 1))
-  fi
-fi
-LOGICAL_END_LIMIT=$((DISK_END_MIB - 1))
-
-USABLE=$((LOGICAL_END_LIMIT - LOGICAL_START + 1))
-if (( USABLE < LOGICAL_COUNT )); then
-  echo "ERROR: not enough space in $DISK for $LOGICAL_COUNT logical partitions." >&2
-  exit 1
-fi
-
-CHUNK=$((USABLE / LOGICAL_COUNT))
+DISK_END_MIB=$(( $(blockdev --getsize64 "$DISK") / 1024 / 1024 ))
+END_LIMIT=$((DISK_END_MIB - 1))
+USABLE=$((END_LIMIT - START_MIB + 1))
+CHUNK=$((USABLE / TARGET_COUNT))
 if (( CHUNK < 8 )); then
   echo "ERROR: per-partition chunk too small (${{CHUNK}} MiB)." >&2
   exit 1
 fi
 
-CUR=$LOGICAL_START
-for ((IDX=1; IDX<=LOGICAL_COUNT; IDX++)); do
-  if (( IDX == LOGICAL_COUNT )); then
-    END=$LOGICAL_END_LIMIT
+parted -s "$DISK" mklabel gpt
+CUR=$START_MIB
+for ((IDX=1; IDX<=TARGET_COUNT; IDX++)); do
+  if (( IDX == TARGET_COUNT )); then
+    END=$END_LIMIT
   else
     END=$((CUR + CHUNK - 1))
   fi
-  parted -s "$DISK" mkpart logical "${{CUR}}MiB" "${{END}}MiB"
+  parted -s "$DISK" mkpart primary "${{CUR}}MiB" "${{END}}MiB"
   CUR=$((END + 1))
 done
 
@@ -802,6 +879,28 @@ def apply_partitioning(
         for disk, logical_count in sorted(plan[server_id].items()):
             if logical_count <= 0:
                 continue
+            partitions = list_disk_partitions(
+                machine,
+                disk,
+                timeout_seconds,
+                strict_host_key_checking,
+                logger,
+            )
+            viable = viable_partition_targets(partitions)
+            if len(viable) >= logical_count:
+                logger.info(
+                    "  - %s %s already has %d viable target partition(s); preserving disk",
+                    server_id,
+                    disk,
+                    len(viable),
+                )
+                continue
+            if partitions:
+                raise WorkflowError(
+                    f"Refusing to repartition non-empty disk {server_id}:{disk}: "
+                    f"found {len(partitions)} partition(s) but only {len(viable)} viable target(s). "
+                    "Use an explicit, reviewed partition plan instead."
+                )
             logger.info("  - %s %s -> %d logical partition(s)", server_id, disk, logical_count)
             cmd = build_partition_cmd(disk, logical_count)
             result = run_remote_as_root(
@@ -904,6 +1003,25 @@ def list_disk_partitions(
     return out
 
 
+def viable_partition_targets(
+    partitions: List[Tuple[str, str, int]],
+) -> List[Tuple[str, int]]:
+    viable = []
+    for name, mountpoint, size_bytes in partitions:
+        if size_bytes < 32 * 1024 * 1024:
+            continue
+        if mountpoint and not mountpoint.startswith("/mnt/"):
+            continue
+        viable.append((name, size_bytes))
+    viable.sort(key=lambda item: (item[1], split_device_index(item[0])[1]))
+    return viable
+
+
+def projected_target_partitions(disk: str, count: int) -> List[str]:
+    separator = "p" if disk[-1:].isdigit() else ""
+    return [f"{disk}{separator}{index}" for index in range(1, 1 + count)]
+
+
 def validate_and_select_partitions(
     servers_by_id: Dict[str, Machine],
     plan: Dict[str, Dict[str, int]],
@@ -911,6 +1029,7 @@ def validate_and_select_partitions(
     strict_host_key_checking: bool,
     logger: logging.Logger,
     out_csv: Path,
+    project_blank_disks: bool = False,
 ) -> Dict[str, Dict[str, List[str]]]:
     logger.info("[5/8] Validating partition availability after optional reboot...")
     selected: Dict[str, Dict[str, List[str]]] = {}
@@ -931,19 +1050,7 @@ def validate_and_select_partitions(
             )
             all_parts = [name for name, _, _ in partitions]
 
-            def is_viable_target(mountpoint: str, size_bytes: int) -> bool:
-                if size_bytes < 32 * 1024 * 1024:
-                    return False
-                if not mountpoint:
-                    return True
-                return mountpoint.startswith("/mnt/")
-
-            viable = [
-                (name, size_bytes)
-                for name, mountpoint, size_bytes in partitions
-                if is_viable_target(mountpoint, size_bytes)
-            ]
-            viable.sort(key=lambda item: (item[1], split_device_index(item[0])[1]))
+            viable = viable_partition_targets(partitions)
 
             target_parts = []
             if expected > 0:
@@ -951,6 +1058,14 @@ def validate_and_select_partitions(
                 target_parts = source[-expected:] if len(source) >= expected else []
 
             status = "ok" if expected == 0 or len(target_parts) == expected else "insufficient"
+            if (
+                status == "insufficient"
+                and project_blank_disks
+                and expected > 0
+                and not partitions
+            ):
+                target_parts = projected_target_partitions(disk, expected)
+                status = "planned_create"
             selected[server_id][disk] = target_parts
 
             rows.append(
@@ -977,7 +1092,7 @@ def validate_and_select_partitions(
         rows,
     )
 
-    insufficient = [row for row in rows if row["status"] != "ok"]
+    insufficient = [row for row in rows if row["status"] == "insufficient"]
     if insufficient:
         raise WorkflowError(
             f"Partition validation failed for {len(insufficient)} disk(s). See {out_csv}."
@@ -1162,7 +1277,7 @@ def build_server_target_cmd(device: str, mount_point: str, mkfs_cmd: str = "") -
     mkfs_prefix = f"{mkfs_cmd}; " if mkfs_cmd else ""
     return (
         f"mkdir -p {quoted_mount}; "
-        f'current="$(findmnt -rn -o SOURCE --target {quoted_mount} || true)"; '
+        f'current="$(findmnt -rn -o SOURCE --mountpoint {quoted_mount} || true)"; '
         f'if [ "$current" = "{quoted_device}" ]; then '
         f'  echo "already mounted: {device} -> {mount_point}"; '
         f"  exit 0; "
@@ -1173,6 +1288,26 @@ def build_server_target_cmd(device: str, mount_point: str, mkfs_cmd: str = "") -
         f"fi; "
         f"{mkfs_prefix}"
         f"mount -t lustre {quoted_device} {quoted_mount}"
+    )
+
+
+def build_client_mount_cmd(mgs_nid: str, fs_name: str) -> str:
+    mount_point = f"/mnt/{fs_name}"
+    source = f"{mgs_nid}:/{fs_name}"
+    quoted_mount = shlex.quote(mount_point)
+    quoted_source = shlex.quote(source)
+    return (
+        f"mkdir -p {quoted_mount}; "
+        f'current="$(findmnt -rn -o SOURCE --mountpoint {quoted_mount} || true)"; '
+        f'if [ "$current" = "{source}" ]; then '
+        f'  echo "already mounted: {source} -> {mount_point}"; '
+        f"  exit 0; "
+        f"fi; "
+        f'if [ -n "$current" ]; then '
+        f'  echo "mount point {mount_point} already uses $current" >&2; '
+        f"  exit 1; "
+        f"fi; "
+        f"mount -t lustre {quoted_source} {quoted_mount}"
     )
 
 
@@ -1255,11 +1390,12 @@ def run_parallel_remote_jobs(
     strict_host_key_checking: bool,
     logger: logging.Logger,
     phase_label: str,
+    max_workers_limit: int = 32,
 ) -> List[str]:
     if not jobs:
         return []
 
-    max_workers = max(1, min(len(jobs), 32))
+    max_workers = max(1, min(len(jobs), max_workers_limit, 32))
     logger.info(
         "  - %s in parallel (%d job(s), max_workers=%d)",
         phase_label,
@@ -1305,6 +1441,7 @@ def run_parallel_remote_jobs_or_fail(
     strict_host_key_checking: bool,
     logger: logging.Logger,
     phase_label: str,
+    max_workers_limit: int = 32,
 ) -> None:
     failures = run_parallel_remote_jobs(
         jobs,
@@ -1312,6 +1449,7 @@ def run_parallel_remote_jobs_or_fail(
         strict_host_key_checking,
         logger,
         phase_label,
+        max_workers_limit,
     )
     if failures:
         raise WorkflowError(
@@ -1326,6 +1464,7 @@ def execute_unmount_plan(
     fs_name: str,
     timeout_seconds: int,
     strict_host_key_checking: bool,
+    max_parallel_server_jobs: int,
     logger: logging.Logger,
 ) -> None:
     logger.info(
@@ -1378,6 +1517,7 @@ def execute_unmount_plan(
         strict_host_key_checking,
         logger,
         "OST unmounts",
+        max_parallel_server_jobs,
     )
 
     mdt_jobs: List[Tuple[str, Machine, str]] = []
@@ -1397,6 +1537,7 @@ def execute_unmount_plan(
         strict_host_key_checking,
         logger,
         "MDT unmounts",
+        max_parallel_server_jobs,
     )
 
     mgt_machine = machines_by_id[mgt_item["machine_id"]]
@@ -1470,6 +1611,65 @@ def resolve_mount_plan_from_live_mounts(
     return resolved
 
 
+def verify_clients_lfs_df(
+    machines_by_id: Dict[str, Machine],
+    client_ids: List[str],
+    fs_name: str,
+    expected_ost_count: int,
+    timeout_seconds: int,
+    strict_host_key_checking: bool,
+    logger: logging.Logger,
+    client_report_path: Path,
+) -> None:
+    logger.info("[8/8] Verifying mount with lfs df -h from clients...")
+    lines: List[str] = []
+    ost_pattern = re.compile(rf"{re.escape(fs_name)}-OST[0-9a-fA-F]+_UUID")
+
+    for client_id in client_ids:
+        machine = machines_by_id[client_id]
+        result = None
+        visible_ost_count = 0
+        for attempt in range(1, 6):
+            result = run_remote_as_root(
+                machine,
+                "lfs df -h",
+                timeout_seconds,
+                strict_host_key_checking,
+                logger,
+            )
+            visible_ost_count = len(set(ost_pattern.findall(result.stdout or "")))
+            if result.returncode == 0 and visible_ost_count >= expected_ost_count:
+                break
+            if attempt < 5:
+                logger.warning(
+                    "  - %s sees %d/%d expected OSTs; retrying verification (%d/5)",
+                    client_id,
+                    visible_ost_count,
+                    expected_ost_count,
+                    attempt,
+                )
+                time.sleep(3)
+
+        assert result is not None
+        status = (
+            "ok"
+            if result.returncode == 0 and visible_ost_count >= expected_ost_count
+            else "failed"
+        )
+        lines.append(f"[{client_id}] status={status}")
+        lines.append(result.stdout or result.stderr or "(no output)")
+        lines.append("")
+        if status != "ok":
+            raise WorkflowError(
+                f"Client verification failed on {client_id}: "
+                f"visible_osts={visible_ost_count} expected_osts={expected_ost_count}; "
+                f"{result.stderr or result.stdout}"
+            )
+
+    client_report_path.write_text("\n".join(lines), encoding="utf-8")
+    logger.info("Client verification report: %s", client_report_path)
+
+
 def execute_mount_plan(
     machines_by_id: Dict[str, Machine],
     server_ids: List[str],
@@ -1483,6 +1683,7 @@ def execute_mount_plan(
     strict_host_key_checking: bool,
     verify_client_lfs_df: bool,
     allow_degraded_ost_mounts: bool,
+    max_parallel_server_jobs: int,
     logger: logging.Logger,
     client_report_path: Path,
 ) -> None:
@@ -1554,6 +1755,7 @@ def execute_mount_plan(
         ost_jobs.append((job_name, machine, cmd))
 
     ost_phase_label = "OST mkfs+mount" if format_targets else "OST mounts"
+    ost_failures: List[str] = []
     if allow_degraded_ost_mounts:
         ost_failures = run_parallel_remote_jobs(
             ost_jobs,
@@ -1561,6 +1763,7 @@ def execute_mount_plan(
             strict_host_key_checking,
             logger,
             ost_phase_label,
+            max_parallel_server_jobs,
         )
         if len(ost_failures) == len(ost_jobs):
             raise WorkflowError(
@@ -1580,15 +1783,13 @@ def execute_mount_plan(
             strict_host_key_checking,
             logger,
             ost_phase_label,
+            max_parallel_server_jobs,
         )
 
     client_jobs: List[Tuple[str, Machine, str]] = []
     for client_id in client_ids:
         machine = machines_by_id[client_id]
-        cmd = (
-            f"mkdir -p /mnt/{shlex.quote(fs_name)}; "
-            f"mount -t lustre {shlex.quote(mgs_nid)}:/{shlex.quote(fs_name)} /mnt/{shlex.quote(fs_name)}"
-        )
+        cmd = build_client_mount_cmd(mgs_nid, fs_name)
         client_jobs.append((f"client mount {client_id}", machine, cmd))
 
     run_parallel_remote_jobs_or_fail(
@@ -1600,27 +1801,16 @@ def execute_mount_plan(
     )
 
     if verify_client_lfs_df:
-        logger.info("[8/8] Verifying mount with lfs df -h from clients...")
-        lines = []
-        for client_id in client_ids:
-            machine = machines_by_id[client_id]
-            result = run_remote_as_root(
-                machine,
-                "lfs df -h",
-                timeout_seconds,
-                strict_host_key_checking,
-                logger,
-            )
-            status = "ok" if result.returncode == 0 else "failed"
-            lines.append(f"[{client_id}] status={status}")
-            lines.append(result.stdout or result.stderr or "(no output)")
-            lines.append("")
-            if result.returncode != 0:
-                raise WorkflowError(
-                    f"lfs df -h failed on {client_id}: {result.stderr or result.stdout}"
-                )
-        client_report_path.write_text("\n".join(lines), encoding="utf-8")
-        logger.info("Client verification report: %s", client_report_path)
+        verify_clients_lfs_df(
+            machines_by_id,
+            client_ids,
+            fs_name,
+            len(ost_jobs) - len(ost_failures),
+            timeout_seconds,
+            strict_host_key_checking,
+            logger,
+            client_report_path,
+        )
 
 
 def run_optional_script(
@@ -1637,6 +1827,104 @@ def run_optional_script(
     result = run_cmd(cmd, max(timeout_seconds, 600), logger)
     if result.returncode != 0:
         raise WorkflowError(f"Optional step failed ({label}): {result.stderr or result.stdout}")
+
+
+def validate_optional_prerequisites(
+    machines_by_id: Dict[str, Machine],
+    clients: List[Machine],
+    optional_mpich: bool,
+    optional_darshan: bool,
+    optional_globus: bool,
+    optional_sw_inventory: bool,
+    sw_inventory_machine_id: str,
+    globus_owner_user: str,
+    darshan_version: str,
+    timeout_seconds: int,
+    strict_host_key_checking: bool,
+    logger: logging.Logger,
+    out_csv: Path,
+) -> None:
+    logger.info("[preflight] Validating optional-step prerequisites without changing machines...")
+    checks: List[Tuple[str, str, str]] = []
+
+    if optional_mpich:
+        for client in clients:
+            checks.append(
+                (
+                    client.machine_id,
+                    "mpich",
+                    "command -v mpiexec >/dev/null; command -v ssh-keygen >/dev/null; "
+                    "command -v base64 >/dev/null",
+                )
+            )
+
+    if optional_darshan:
+        setup_dir = "/custom-install/scripts/io_profiler_setup_scripts"
+        checks.append(
+            (
+                "node0",
+                "darshan",
+                f"test -f {setup_dir}/darshan_runtime_setup.sh; "
+                f"test -f {setup_dir}/darshan_util_setup.sh; "
+                f"grep -q '^DARSHAN_VERSION=' {setup_dir}/darshan_runtime_setup.sh; "
+                f"grep -q '^DARSHAN_VERSION=' {setup_dir}/darshan_util_setup.sh; "
+                "command -v git >/dev/null; command -v autoconf >/dev/null; "
+                "command -v automake >/dev/null; command -v libtoolize >/dev/null; "
+                "command -v make >/dev/null; command -v mpicc >/dev/null; "
+                f"git ls-remote --exit-code --tags https://github.com/darshan-hpc/darshan.git "
+                f"refs/tags/{shlex.quote(darshan_version)} >/dev/null",
+            )
+        )
+
+    if optional_globus:
+        checks.append(
+            (
+                "node0",
+                "globus",
+                f"id {shlex.quote(globus_owner_user)} >/dev/null; "
+                "command -v wget >/dev/null; command -v tar >/dev/null; "
+                "test -d /custom-install; test -w /custom-install",
+            )
+        )
+
+    if optional_sw_inventory:
+        checks.append((sw_inventory_machine_id, "software_inventory", "command -v python3 >/dev/null"))
+
+    rows: List[Dict[str, str]] = []
+    failed = 0
+    for machine_id, component, remote_cmd in checks:
+        machine = machines_by_id.get(machine_id)
+        if machine is None:
+            status = "failed"
+            detail = f"machine_id {machine_id} is not present in machine_ssh_map.csv"
+            failed += 1
+        else:
+            result = run_remote_as_root(
+                machine,
+                remote_cmd,
+                timeout_seconds,
+                strict_host_key_checking,
+                logger,
+            )
+            status = "ok" if result.returncode == 0 else "failed"
+            detail = result.stderr or result.stdout
+            if result.returncode != 0:
+                failed += 1
+        rows.append(
+            {
+                "machine_id": machine_id,
+                "component": component,
+                "status": status,
+                "detail": detail,
+            }
+        )
+        logger.info("  - %s/%s: %s", machine_id, component, status)
+
+    write_csv(out_csv, ["machine_id", "component", "status", "detail"], rows)
+    if failed:
+        raise WorkflowError(
+            f"Optional prerequisite validation failed for {failed} check(s). See {out_csv}."
+        )
 
 
 def normalize_mgs_nid(raw_value: str, mgt_ip: str) -> str:
@@ -1725,17 +2013,21 @@ def infer_globus_owner_user(machines: List[Machine], logger: logging.Logger) -> 
     return "mrashid2"
 
 
-def run_workflow(orchestrator_dir: Path) -> int:
-    inputs_path = orchestrator_dir / "lustre_inputs.csv"
-    map_path = orchestrator_dir / "machine_ssh_map.csv"
+def run_workflow(orchestrator_dir: Path, preflight_only: bool = False) -> int:
+    paths = OrchestratorPaths.from_root(orchestrator_dir)
+    inputs_path = paths.inputs / "lustre_inputs.csv"
+    map_path = paths.inputs / "machine_ssh_map.csv"
+    paths.outputs.mkdir(parents=True, exist_ok=True)
+    paths.logs.mkdir(parents=True, exist_ok=True)
 
     values = load_inputs(inputs_path)
     machines = load_machine_map(map_path)
 
-    logger, log_path = setup_logger(orchestrator_dir)
+    logger, log_path = setup_logger(paths.logs)
     logger.info("Starting Lustre CloudLab orchestration")
     logger.info("orchestrator_dir=%s", orchestrator_dir)
     logger.info("log_file=%s", log_path)
+    logger.info("preflight_only=%s", "yes" if preflight_only else "no")
 
     csv_orchestrator_dir = (values.get("orchestrator_dir") or "").strip()
     if not csv_orchestrator_dir:
@@ -1751,6 +2043,13 @@ def run_workflow(orchestrator_dir: Path) -> int:
 
     timeout_seconds = to_int(values.get("ssh_timeout_seconds", "20"), "ssh_timeout_seconds")
     strict_host_key_checking = to_bool(values.get("strict_host_key_checking", "no"), default=False)
+    machines = route_servers_via_gateway(
+        machines,
+        values.get("server_ssh_gateway_id", ""),
+        timeout_seconds,
+        strict_host_key_checking,
+        logger,
+    )
 
     servers = [m for m in machines if m.machine_type == "server"]
     clients = [m for m in machines if m.machine_type == "client"]
@@ -1766,7 +2065,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
         len(clients),
     )
 
-    ssh_report_csv = orchestrator_dir / "ssh_validation_report.csv"
+    ssh_report_csv = paths.outputs / "ssh_validation_report.csv"
     validate_ssh_access(
         machines,
         timeout_seconds,
@@ -1775,7 +2074,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
         ssh_report_csv,
     )
 
-    interface_csv = orchestrator_dir / "interface_inventory.csv"
+    interface_csv = paths.outputs / "interface_inventory.csv"
     interface_map = discover_interfaces(
         machines,
         timeout_seconds,
@@ -1784,7 +2083,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
         interface_csv,
     )
 
-    disk_inventory_csv = orchestrator_dir / "disk_inventory.csv"
+    disk_inventory_csv = paths.outputs / "disk_inventory.csv"
     disk_inventory = discover_disk_inventory(
         servers,
         timeout_seconds,
@@ -1799,11 +2098,12 @@ def run_workflow(orchestrator_dir: Path) -> int:
     )
 
     partition_plan = parse_partition_plan(values.get("partition_targets_json", ""), disk_inventory)
-    partition_plan_csv = orchestrator_dir / "partition_plan_resolved.csv"
+    partition_plan_csv = paths.outputs / "partition_plan_resolved.csv"
     write_partition_plan_csv(partition_plan_csv, partition_plan)
     logger.info("Resolved partition plan saved to: %s", partition_plan_csv)
 
-    run_partitioning = to_bool(values.get("run_partitioning", "no"), default=False)
+    configured_run_partitioning = to_bool(values.get("run_partitioning", "no"), default=False)
+    run_partitioning = configured_run_partitioning and not preflight_only
     reboot_after_partitioning = to_bool(values.get("reboot_after_partitioning", "yes"), default=True)
     reboot_wait_seconds = to_int(values.get("reboot_wait_seconds", "120"), "reboot_wait_seconds")
 
@@ -1821,9 +2121,10 @@ def run_workflow(orchestrator_dir: Path) -> int:
             logger,
         )
     else:
-        logger.info("Partitioning step skipped (run_partitioning=no)")
+        reason = "preflight-only safety override" if preflight_only else "run_partitioning=no"
+        logger.info("Partitioning step skipped (%s)", reason)
 
-    partition_validation_csv = orchestrator_dir / "partition_validation.csv"
+    partition_validation_csv = paths.outputs / "partition_validation.csv"
     selected_partitions = validate_and_select_partitions(
         servers_by_id,
         partition_plan,
@@ -1831,6 +2132,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
         strict_host_key_checking,
         logger,
         partition_validation_csv,
+        project_blank_disks=preflight_only and configured_run_partitioning,
     )
     logger.info("Partition validation report: %s", partition_validation_csv)
 
@@ -1849,18 +2151,26 @@ def run_workflow(orchestrator_dir: Path) -> int:
     client_ids = [m.machine_id for m in clients]
 
     mount_plan = build_mount_plan(server_ids, selected_partitions, mgt_server_id, mdt_count, ost_count)
-    mount_plan_csv = orchestrator_dir / "lustre_mount_plan.csv"
+    mount_plan_csv = paths.outputs / "lustre_mount_plan.csv"
     write_mount_plan_csv(mount_plan_csv, mount_plan)
     logger.info("Mount plan saved to: %s", mount_plan_csv)
 
-    execute_mount = to_bool(values.get("execute_mount", "no"), default=False)
+    configured_execute_mount = to_bool(values.get("execute_mount", "no"), default=False)
+    execute_mount = configured_execute_mount and not preflight_only
     mount_operation = normalize_mount_operation(values.get("mount_operation", "format_and_mount"))
     verify_client_lfs_df = to_bool(values.get("verify_client_lfs_df", "yes"), default=True)
     allow_degraded_ost_mounts = to_bool(
         values.get("allow_degraded_ost_mounts", "no"),
         default=False,
     )
-    client_lfs_df_report = orchestrator_dir / "client_lfs_df_report.txt"
+    max_parallel_server_jobs = to_int(
+        values.get("max_parallel_server_jobs", "8"),
+        "max_parallel_server_jobs",
+    )
+    if not 1 <= max_parallel_server_jobs <= 32:
+        raise WorkflowError("max_parallel_server_jobs must be between 1 and 32")
+    logger.info("Maximum parallel server jobs: %d", max_parallel_server_jobs)
+    client_lfs_df_report = paths.outputs / "client_lfs_df_report.txt"
 
     if execute_mount:
         logger.info("Mount lifecycle mode: %s", mount_operation)
@@ -1889,6 +2199,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
                 strict_host_key_checking,
                 verify_client_lfs_df,
                 allow_degraded_ost_mounts,
+                max_parallel_server_jobs,
                 logger,
                 client_lfs_df_report,
             )
@@ -1900,6 +2211,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
                 fs_name,
                 timeout_seconds,
                 strict_host_key_checking,
+                max_parallel_server_jobs,
                 logger,
             )
             execute_mount_plan(
@@ -1915,6 +2227,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
                 strict_host_key_checking,
                 verify_client_lfs_df,
                 allow_degraded_ost_mounts,
+                max_parallel_server_jobs,
                 logger,
                 client_lfs_df_report,
             )
@@ -1926,6 +2239,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
                 fs_name,
                 timeout_seconds,
                 strict_host_key_checking,
+                max_parallel_server_jobs,
                 logger,
             )
             execute_mount_plan(
@@ -1941,6 +2255,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
                 strict_host_key_checking,
                 verify_client_lfs_df,
                 allow_degraded_ost_mounts,
+                max_parallel_server_jobs,
                 logger,
                 client_lfs_df_report,
             )
@@ -1952,7 +2267,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
     optional_mpich = to_bool(values.get("optional_run_mpich_setup", "no"), default=False)
     optional_darshan = to_bool(values.get("optional_run_darshan_setup", "no"), default=False)
     optional_globus = to_bool(values.get("optional_run_globus_setup", "no"), default=False)
-    darshan_version = (values.get("darshan_version", "3.4.7") or "3.4.7").strip()
+    darshan_version = (values.get("darshan_version", "3.5.0") or "3.5.0").strip()
     globus_owner_user = "mrashid2"
     if optional_globus:
         globus_owner_user = infer_globus_owner_user(machines, logger)
@@ -1963,6 +2278,27 @@ def run_workflow(orchestrator_dir: Path) -> int:
     sw_inventory_machine_id = (
         values.get("software_inventory_machine_id", "node0") or "node0"
     ).strip()
+
+    if preflight_only:
+        validate_optional_prerequisites(
+            machines_by_id,
+            clients,
+            optional_mpich,
+            optional_darshan,
+            optional_globus,
+            optional_sw_inventory,
+            sw_inventory_machine_id,
+            globus_owner_user,
+            darshan_version,
+            timeout_seconds,
+            strict_host_key_checking,
+            logger,
+            paths.outputs / "optional_prerequisite_report.csv",
+        )
+        logger.info("Preflight complete. No partitioning, formatting, mounting, or setup was executed.")
+        logger.info("Artifacts: %s", paths.outputs)
+        logger.info("Detailed log: %s", log_path)
+        return 0
 
     script_dir = Path(__file__).resolve().parent
     mpich_script = script_dir / "mpich_setup.sh"
@@ -1983,14 +2319,27 @@ def run_workflow(orchestrator_dir: Path) -> int:
         logger,
     )
 
-    globus_script = script_dir / "setup_globus_personal.sh"
-    run_optional_script(
-        optional_globus,
-        "Globus Connect Personal setup (local root)",
-        ["bash", str(globus_script), globus_owner_user, fs_name],
-        timeout_seconds,
-        logger,
-    )
+    if optional_globus:
+        node0 = machines_by_id.get("node0")
+        if node0 is None:
+            raise WorkflowError("Globus setup requires node0 in machine_ssh_map.csv")
+        logger.info("Running optional step: Globus Connect Personal setup on node0 as remote root")
+        globus_script = script_dir / "setup_globus_personal.sh"
+        globus_result = run_local_script_remote_as_root(
+            node0,
+            globus_script,
+            [globus_owner_user, fs_name],
+            timeout_seconds,
+            strict_host_key_checking,
+            logger,
+        )
+        if globus_result.returncode != 0:
+            raise WorkflowError(
+                "Optional step failed (remote Globus setup on node0): "
+                f"{globus_result.stderr or globus_result.stdout}"
+            )
+    else:
+        logger.info("Optional step skipped: Globus Connect Personal setup on node0")
 
     sw_probe_script = script_dir / "software_inventory_probe.py"
     sw_probe_cmd = [
@@ -2014,7 +2363,7 @@ def run_workflow(orchestrator_dir: Path) -> int:
     )
 
     logger.info("Workflow complete.")
-    logger.info("Artifacts: %s", orchestrator_dir)
+    logger.info("Artifacts: %s", paths.outputs)
     logger.info("Detailed log: %s", log_path)
     return 0
 
@@ -2024,7 +2373,11 @@ def parse_args() -> argparse.Namespace:
     sub = parser.add_subparsers(dest="command", required=True)
 
     init_parser = sub.add_parser("init", help="Create CSV templates in orchestrator directory")
-    init_parser.add_argument("--orchestrator-dir", required=True, help="Directory for CSV inputs/outputs")
+    init_parser.add_argument(
+        "--orchestrator-dir",
+        required=True,
+        help="Run root containing inputs/, outputs/, and logs/",
+    )
     init_parser.add_argument(
         "--prefill-machine-map",
         action="store_true",
@@ -2037,7 +2390,16 @@ def parse_args() -> argparse.Namespace:
     )
 
     run_parser = sub.add_parser("run", help="Execute workflow from CSV inputs")
-    run_parser.add_argument("--orchestrator-dir", required=True, help="Directory with CSV inputs")
+    run_parser.add_argument(
+        "--orchestrator-dir",
+        required=True,
+        help="Run root containing inputs/, outputs/, and logs/",
+    )
+    run_parser.add_argument(
+        "--preflight-only",
+        action="store_true",
+        help="Run read-only SSH, interface, disk, partition-plan, mount-plan, and optional prerequisite validation",
+    )
 
     return parser.parse_args()
 
@@ -2051,15 +2413,15 @@ def main() -> int:
         if args.command == "init":
             init_templates(orchestrator_dir, args.prefill_machine_map, args.force)
             print(f"Created templates in {orchestrator_dir}")
-            print(f"- {orchestrator_dir / 'lustre_inputs.csv'}")
-            print(f"- {orchestrator_dir / 'machine_ssh_map.csv'}")
+            print(f"- {orchestrator_dir / 'inputs' / 'lustre_inputs.csv'}")
+            print(f"- {orchestrator_dir / 'inputs' / 'machine_ssh_map.csv'}")
             print(
                 "Populate actual_input (including required orchestrator_dir), then run 'run'."
             )
             return 0
 
         if args.command == "run":
-            return run_workflow(orchestrator_dir)
+            return run_workflow(orchestrator_dir, preflight_only=args.preflight_only)
 
         raise WorkflowError(f"Unsupported command: {args.command}")
     except WorkflowError as exc:
